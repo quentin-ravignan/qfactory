@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q Factory</title>
+<meta name="description" content="Sites web, applications, IA, cloud, outils internes et emails, conçus et livrés sur mesure, au mois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sûr de lui, un peu joueur, très technique — on entre dans le code.
+   IDEA: un terminal en pluie de code : les glyphes tombent, les titres se décodent.
+   PICTURE: pluie de code bleue plein écran derrière tout le site, deux pilules en 3D.
+   COLOUR and TYPE: bleu marine #020a1c, glyphes #2f7bff → #cfe2ff, pilule rouge #ff3b4e ; JetBrains Mono + Inter.
+   LAYOUT: héros plein écran, choix des pilules, services, projets en grandes lignes, contact avec bio. */
+:root{color-scheme:dark;--bg:#020a1c;--bg2:rgba(6,22,52,.62);--ink:#dbe8ff;--mute:#8ea6cf;--line:rgba(120,170,255,.16);--blue:#2f7bff;--glow:#7fb2ff;--red:#ff3b4e;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--mono);line-height:1.08;margin:0;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.02em}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;transition:opacity .6s}
+body:not(.home) #rain{opacity:.7}
+.page,.nav,footer{position:relative;z-index:1}
+.band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+.glow{color:#fff;text-shadow:0 0 18px rgba(47,123,255,.9),0 0 2px #cfe2ff}
+.prompt{font-family:var(--mono);color:var(--glow);font-size:14px}
+.prompt::before{content:"> ";color:var(--blue)}
+
+/* navigation */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .3s}
+.nav.solid{background:rgba(2,10,28,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px var(--mono)}
+.brand i{width:12px;height:22px;background:var(--blue);box-shadow:0 0 14px var(--blue);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 14px;border-radius:6px;font:500 15px var(--mono);color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.links a[aria-current=page]{color:#fff;background:rgba(47,123,255,.22);box-shadow:inset 0 0 0 1px rgba(47,123,255,.6)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+
+/* héros */
+.hero{min-height:100svh;display:grid;align-content:center;padding:120px max(5vw,16px) 60px;background:radial-gradient(ellipse at 30% 50%,rgba(2,10,28,.55),rgba(2,10,28,0) 70%)}
+.hero h1{font-size:clamp(54px,11vw,150px);font-weight:800;letter-spacing:-.04em;line-height:.95}
+.type{font-family:var(--mono);font-size:clamp(16px,1.7vw,21px);color:#bcd2f5;margin-top:26px;min-height:3.2em;max-width:60ch}
+.type::after{content:"";display:inline-block;width:.6em;height:1.1em;margin-left:4px;vertical-align:-.15em;background:var(--glow);animation:blink 1s steps(1) infinite}
+.namer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
+.namer label{font:400 14px var(--mono);color:var(--mute)}
+.sel{position:relative}
+.sel select{appearance:none;min-height:48px;padding:0 46px 0 16px;border-radius:8px;border:1px solid rgba(47,123,255,.6);background:rgba(6,22,52,.9);color:#fff;font:600 16px var(--mono);cursor:pointer;box-shadow:0 0 24px -6px rgba(47,123,255,.7)}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border:solid var(--glow);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;border:1px solid var(--line);text-decoration:none;background:rgba(6,22,52,.6);color:var(--ink);font:600 15px var(--mono);cursor:pointer}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 30px -6px var(--blue)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 30px -6px var(--red)}
+.btn:hover{filter:brightness(1.12)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,8vh,80px);border-top:1px solid var(--line)}
+.stats div{padding:16px 16px 0 0}
+.stats span{display:block;color:var(--mute);font:400 13px var(--mono)}
+.stats strong{font:600 19px var(--mono)}
+
+/* pilules */
+.choice{background:linear-gradient(180deg,rgba(2,10,28,.15),rgba(2,10,28,.45))}
+.pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:44px}
+.pill{display:grid;justify-items:center;gap:22px;padding:36px 20px 30px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);cursor:pointer;font:inherit;text-align:center;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pill:hover{transform:translateY(-4px)}
+.pill.b:hover,.pill.b[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 50px -14px var(--blue)}
+.pill.r:hover,.pill.r[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 50px -14px var(--red)}
+.caps{width:140px;height:56px;border-radius:28px;transform:rotate(-24deg);position:relative;animation:float 4s ease-in-out infinite}
+.pill.r .caps{animation-delay:-2s;transform:rotate(24deg)}
+.caps::before{content:"";position:absolute;inset:6px 18px auto;height:14px;border-radius:10px;background:rgba(255,255,255,.55);filter:blur(1px)}
+.caps::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,transparent 49.4%,rgba(0,0,0,.25) 50%,transparent 50.6%)}
+.pill.b .caps{background:radial-gradient(circle at 35% 30%,#9cc4ff,#2f7bff 45%,#0b2f80);box-shadow:0 18px 40px -10px #2f7bff}
+.pill.r .caps{background:radial-gradient(circle at 35% 30%,#ffb0b8,#ff3b4e 45%,#7a0a16);box-shadow:0 18px 40px -10px #ff3b4e}
+@keyframes float{50%{translate:0 -10px}}
+.pill strong{font:700 clamp(18px,2vw,24px) var(--mono)}
+.pill span{color:var(--mute);max-width:34ch}
+.panel{margin-top:32px;padding:clamp(20px,3vw,40px);border-radius:16px;border:1px solid var(--line);background:var(--bg2);backdrop-filter:blur(6px)}
+.panel[hidden]{display:none}
+.q{display:grid;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.q:first-child{padding-top:0}
+.q>label,.q>legend{font:600 16px var(--mono)}
+fieldset{border:0;margin:0;padding:22px 0;border-bottom:1px solid var(--line)}
+fieldset legend{padding:0;margin-bottom:12px}
+.emp{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--blue);height:44px}
+input[type=number],input[type=email],textarea{width:100%;min-height:48px;border-radius:8px;border:1px solid var(--line);background:rgba(2,10,28,.8);color:#fff;font:16px var(--mono);padding:0 12px}
+textarea{min-height:120px;padding:12px;font:16px/1.5 Inter,sans-serif;resize:vertical}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.needs label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:rgba(2,10,28,.5)}
+.needs label:has(input:checked){border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.needs input{accent-color:var(--blue);width:18px;height:18px;margin-top:2px;flex:none}
+.needs b{display:block;font:600 15px var(--mono)}
+.needs small{color:var(--mute);font-size:13px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font:500 15px var(--mono)}
+.seg label:has(input:checked){border-color:var(--blue);background:rgba(47,123,255,.15)}
+.seg input{accent-color:var(--blue)}
+.quote{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:28px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:400 13px var(--mono);color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-family:var(--mono)}
+td small{display:block;color:var(--mute);font-size:13px}
+.total{align-self:start;padding:24px;border-radius:14px;background:linear-gradient(160deg,rgba(47,123,255,.25),rgba(6,22,52,.9));border:1px solid rgba(47,123,255,.5)}
+.total .big{font:800 clamp(40px,5vw,60px) var(--mono);line-height:1;margin:8px 0 4px;white-space:nowrap}
+.total p{color:var(--mute);font-size:14px}
+.total ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:6px;font-size:14px}
+.total li::before{content:"✓ ";color:var(--glow)}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+.empty{color:var(--mute);font-family:var(--mono);padding:24px 0}
+.redbox{text-align:center;display:grid;justify-items:center;gap:16px}
+.redbox h3{font-size:clamp(26px,3.4vw,40px);color:#fff}
+.redbox form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:min(520px,100%)}
+.redbox input{flex:1 1 240px}
+.out{display:none;margin-top:14px;padding:14px;border-radius:10px;border:1px dashed var(--line);white-space:pre-wrap;font:14px/1.5 var(--mono);color:#bcd2f5;text-align:left}
+.out.on{display:block}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.svc article{padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--bg2)}
+.svc svg{width:32px;height:32px;color:var(--glow);margin-bottom:16px}
+.svc p{color:var(--mute);margin-top:8px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+
+/* projets */
+.page{display:none}.page.on{display:block}
+.top{padding-top:140px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:rgba(6,22,52,.6);color:var(--mute);font:500 15px var(--mono);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,6vw,72px) clamp(16px,3vw,40px);margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);backdrop-filter:blur(4px)}
+.proj:nth-child(even) .shot{order:2}
+.shot{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(47,123,255,.4);box-shadow:0 0 60px -20px var(--blue)}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;filter:saturate(.85)}
+.shot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(2,10,28,.18) 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 60%,rgba(47,123,255,.18));pointer-events:none;transition:opacity .3s}
+.proj:hover .shot::after{opacity:.3}
+.shot.phone{max-width:290px;margin:auto;border-radius:28px;padding:10px;background:#071a3d}
+.shot.phone img{aspect-ratio:9/16;object-position:center top;border-radius:20px}
+.kind{color:var(--glow);font:500 14px var(--mono)}
+.proj h3{font-size:clamp(26px,3vw,38px);margin:6px 0 14px}
+.proj .for{color:var(--mute);margin-bottom:18px}
+.proj .for b{color:var(--ink);font-weight:600}
+.proj ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.proj li{padding-left:22px;position:relative}
+.proj li::before{content:">";position:absolute;left:0;color:var(--blue);font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tags span{font:500 12px var(--mono);padding:4px 10px;border-radius:6px;background:rgba(47,123,255,.14);color:var(--glow)}
+.priv{color:var(--mute);font-size:14px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:10px}
+.strip a{flex:0 0 min(340px,78vw);scroll-snap-align:start;text-decoration:none}
+.strip span{display:block;margin-top:10px;font:600 16px var(--mono)}
+.strip small{color:var(--mute)}
+.mock{aspect-ratio:16/10;background:#f6efe9;display:grid;grid-template-rows:auto 1fr;color:#3b2219;font-size:12px}
+.mock header{background:linear-gradient(90deg,#a8432a,#e0662f);color:#fff;padding:10px 14px;font:600 14px Inter}
+.mock .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+.mock .col{background:#fff;border-radius:8px;padding:10px;display:grid;align-content:start;gap:8px}
+.mock .col b{font:600 12px Inter}
+.mock i{display:block;height:8px;border-radius:4px;background:#ead9cf}
+.mock i.d{background:#e0662f;width:60%}
+
+/* contact */
+.who{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:40px}
+.who p+p{margin-top:14px}
+.who .lede{color:#bcd2f5}
+.track{list-style:none;padding:0;margin:0;display:grid;gap:0;border-left:1px solid rgba(47,123,255,.5)}
+.track li{padding:0 0 18px 20px;position:relative}
+.track li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.track b{display:block;font:600 15px var(--mono)}
+.track span{color:var(--mute);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}
+.tile{display:block;padding:26px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--bg2)}
+a.tile:hover{border-color:var(--blue);box-shadow:0 0 40px -16px var(--blue)}
+.tile svg{width:30px;height:30px;color:var(--glow)}
+.tile h3{margin:18px 0 6px}
+.tile p{color:var(--mute);overflow-wrap:anywhere}
+.tile .todo{color:var(--red);font:500 14px var(--mono);margin-top:10px}
+.brief{margin-top:48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px)}
+.brief form{display:grid;gap:16px}
+footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font:400 13px var(--mono);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(2,10,28,.6)}
+
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles,.who,.brief,.quote{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px}.brand span{font-size:15px}.emp{grid-template-columns:minmax(0,1fr) 90px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caps,.brand i,.type::after{animation:none}.pill:hover{transform:none}}
+.right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{min-height:40px;min-width:44px;padding:0 10px;border:0;background:none;color:var(--mute);font:600 13px var(--mono);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+@media(max-width:600px){.nav{padding:10px 12px}.brand{display:none}.right{width:100%;justify-content:space-between}}
+</style>
+</head>
+<body class="home">
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#accueil"><i></i><span data-brand>Q Factory</span></a>
+  <div class="right">
+    <div class="links">
+      <a href="#accueil" data-p="accueil" data-i18n="navHome"></a>
+      <a href="#projets" data-p="projets" data-i18n="navProj"></a>
+      <a href="#contact" data-p="contact" data-i18n="navContact"></a>
+    </div>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ACCUEIL -->
+<main class="page" id="p-accueil">
+  <header class="hero"><div class="wrap" style="width:100%">
+    <p class="prompt" data-i18n="conn"></p>
+    <h1 class="glow" id="h1">Q Factory</h1>
+    <p class="type" id="type"></p>
+    <div class="namer">
+      <label for="brandSel" data-i18n="nameLabel"></label>
+      <div class="sel"><select id="brandSel"></select></div>
+    </div>
+    <div class="cta">
+      <a class="btn main" href="#choix" data-i18n="ctaPill"></a>
+      <a class="btn" href="#projets" data-i18n="ctaProj"></a>
+    </div>
+    <div class="stats">
+      <div><span data-i18n="st1"></span><strong>8</strong></div>
+      <div><span data-i18n="st2"></span><strong>FR · EN · WO · FIL</strong></div>
+      <div><span data-i18n="st3"></span><strong data-i18n="st3v"></strong></div>
+      <div><span data-i18n="st4"></span><strong data-i18n="st4v"></strong></div>
+    </div>
+  </div></header>
+
+  <section class="band choice" id="choix"><div class="wrap">
+    <p class="prompt" data-i18n="choicePrompt"></p>
+    <h2 style="margin-top:10px" data-i18n="choiceTitle"></h2>
+    <div class="pills">
+      <button class="pill b" type="button" id="pillBlue" aria-pressed="false" aria-controls="blue">
+        <div class="caps" aria-hidden="true"></div>
+        <strong data-i18n="blueT"></strong>
+        <span data-i18n="blueD"></span>
+      </button>
+      <button class="pill r" type="button" id="pillRed" aria-pressed="false" aria-controls="red">
+        <div class="caps" aria-hidden="true"></div>
+        <strong data-i18n="redT"></strong>
+        <span data-i18n="redD"></span>
+      </button>
+    </div>
+
+    <div class="panel" id="blue" hidden>
+      <p class="prompt" data-i18n="quizPrompt"></p>
+      <form id="quiz" style="margin-top:16px">
+        <div class="q">
+          <label for="empN" data-i18n="qEmp"></label>
+          <div class="emp"><input type="range" id="empR" min="1" max="200" value="12" data-i18n-aria="qEmpAria"><input type="number" id="empN" min="1" max="2000" value="12"></div>
+        </div>
+        <fieldset>
+          <legend data-i18n="qNeeds"></legend>
+          <div class="needs" id="needs"></div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="qWhen"></legend>
+          <div class="seg" id="when"></div>
+        </fieldset>
+      </form>
+      <div class="quote" id="quote" aria-live="polite"></div>
+    </div>
+
+    <div class="panel" id="red" hidden>
+      <div class="redbox">
+        <p class="prompt" style="color:#ff8a96" data-i18n="redPrompt"></p>
+        <h3 data-i18n="redTitle"></h3>
+        <p class="lede" data-i18n="redText"></p>
+        <form id="redForm">
+          <label for="redMail" style="position:absolute;left:-9999px" data-i18n="redLabel"></label>
+          <input type="email" id="redMail" required data-i18n-ph="redPh" autocomplete="email">
+          <button class="btn red" type="submit" data-i18n="redBtn"></button>
+        </form>
+        <div class="out" id="redOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="head">
+      <h2 data-i18n="svcTitle"></h2>
+      <p class="lede" data-i18n="svcLede"></p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div></section>
+
+  <section class="band" style="background:rgba(2,10,28,.35)"><div class="wrap">
+    <div class="head">
+      <h2 data-i18n="lastTitle"></h2>
+      <a class="btn" href="#projets" data-i18n="allProj"></a>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div></section>
+</main>
+
+<!-- PROJETS -->
+<main class="page" id="p-projets">
+  <section class="band top"><div class="wrap">
+    <p class="prompt" data-i18n="projPrompt"></p>
+    <h2 class="glow" data-scr style="margin-top:10px" data-i18n="projTitle"></h2>
+    <p class="lede" style="margin-top:16px" data-i18n="projLede"></p>
+    <div class="chips" id="chips" role="group"></div>
+    <div id="list" style="margin-top:12px"></div>
+  </div></section>
+</main>
+
+<!-- CONTACT -->
+<main class="page" id="p-contact">
+  <section class="band top"><div class="wrap">
+    <p class="prompt">whoami</p>
+    <h2 class="glow" style="margin-top:10px" data-i18n="whoTitle"></h2>
+    <div class="who">
+      <div>
+        <p class="lede" data-i18n="bio1"></p>
+        <p class="lede" data-i18n="bio2"></p>
+        <p class="lede" data-i18n="bio3"></p>
+      </div>
+      <ul class="track" id="track"></ul>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="brief">
+      <div>
+        <h3 style="font-size:26px" data-i18n="briefT"></h3>
+        <p class="lede" style="margin-top:12px" data-i18n="briefD"></p>
+      </div>
+      <form id="brief">
+        <div class="seg" id="pick"></div>
+        <label for="msg" class="priv" data-i18n="msgLabel"></label>
+        <textarea id="msg" data-i18n-ph="msgPh"></textarea>
+        <div class="cta" style="margin-top:0">
+          <button class="btn main" type="submit" data-i18n="sendWa"></button>
+          <button class="btn" type="button" id="copy" data-i18n="copyMsg"></button>
+        </div>
+        <div class="out" id="out" aria-live="polite"></div>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <span data-i18n="foot1"></span>
+  <span data-i18n="foot2"></span>
+</footer>
+
+<script>
+{
+/* ---------- Réglages ---------- */
+const NAMES = ['Q Factory', 'Garage', 'Swell', 'Vibe'];
+/* Domaine email de chaque nom : contact@<domaine>. À changer quand le domaine est acheté. */
+const DOMAINS = {'Q Factory':'qfactory.com', 'Garage':'garage.com', 'Swell':'swell.com', 'Vibe':'vibe.com'};
+const CONTACT = {
+  linkedin: 'https://www.linkedin.com/in/quentin-de-ravignan/',
+  whatsapp: '33768774819'   // format international sans + ni espaces
+};
+const email = () => 'contact@' + (DOMAINS[brand] || 'qfactory.com');
+/* Grille de prix (€ HT par mois) : base = forfait, perUser = par personne. À ajuster. */
+const NEEDS = [
+  {id:'mail',  base:0,  perUser:6, fr:['Emails pro et agenda','Adresses à votre nom de domaine, agendas partagés'], en:['Business email and calendar','Addresses on your own domain, shared calendars']},
+  {id:'site',  base:59, perUser:0, fr:['Site web','Vitrine ou boutique, hébergé et mis à jour'], en:['Website','Showcase or shop, hosted and kept up to date']},
+  {id:'rh',    base:79, perUser:3, fr:['App RH','Congés, notes de frais, arrivées et départs'], en:['HR app','Leave, expenses, onboarding and offboarding']},
+  {id:'fin',   base:99, perUser:2, fr:['App Finance','Factures, dépenses, tableaux de bord'], en:['Finance app','Invoices, spending, dashboards']},
+  {id:'crm',   base:69, perUser:4, fr:['CRM et ventes','Clients, devis, relances, caisse'], en:['CRM and sales','Customers, quotes, follow-ups, point of sale']},
+  {id:'cloud', base:0,  perUser:4, fr:['Cloud et sauvegardes','Fichiers partagés, sauvegardes chaque nuit'], en:['Cloud and backups','Shared files, nightly backups']},
+  {id:'ia',    base:49, perUser:5, fr:['Assistant IA','Un assistant qui connaît vos documents et vos outils'], en:['AI assistant','An assistant that knows your documents and tools']},
+  {id:'help',  base:0,  perUser:8, fr:['Support et sécurité','Comptes, accès, double authentification, assistance'], en:['Support and security','Accounts, access, two-factor sign-in, help desk']}
+];
+const DISCOUNT = (n) => n >= 50 ? .15 : n >= 20 ? .10 : 0;
+
+/* ---------- Textes FR / EN ({b} = nom de l'entreprise) ---------- */
+const T = {
+fr:{navHome:'Accueil',navProj:'Projets',navContact:'Contact',conn:'connexion établie',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
+ st1:'projets en production',st2:'langues livrées',st3:'pays',st3v:'France · Sénégal · Philippines',st4:'premier écran',st4v:'en quelques jours',
+ type:'{b} conçoit, code et fait tourner vos sites, apps, IA, cloud et emails. Un abonnement mensuel, un seul interlocuteur.',
+ choicePrompt:"un choix s'impose",choiceTitle:'Vous restez chez votre fournisseur actuel, ou vous passez chez {B}&nbsp;?',
+ blueT:'Pilule bleue',blueD:'Je passe chez {B}. Montrez-moi ce que cela coûterait.',redT:'Pilule rouge',redD:'Je reste avec mon fournisseur actuel.',
+ quizPrompt:'devis express, en 30 secondes',qEmp:'Combien de personnes dans votre équipe&nbsp;?',qEmpAria:'Nombre de personnes',qNeeds:'De quoi avez-vous besoin&nbsp;?',qWhen:'Pour quand&nbsp;?',
+ when:['Dès que possible','Dans 1 à 3 mois','Je me renseigne'],
+ redPrompt:'choix enregistré',redTitle:'Dommage. Vous auriez pu économiser.',redText:"Si vous changez d'avis, laissez votre email : nous reprendrons contact quand vous voudrez, sans engagement.",redLabel:'Votre email',redPh:'vous@entreprise.com',redBtn:'Être recontacté',
+ svcTitle:'Ce que je fabrique',svcLede:"Un seul interlocuteur pour l'idée, le design, le code et l'hébergement.",lastTitle:'Derniers projets',allProj:'Tous les projets',
+ projPrompt:'ls ./projets',projTitle:'Projets',projLede:'Associations, entreprises familiales, cabinets, clubs, apps personnelles et jeux. Tous sont en production et utilisés.',
+ whoTitle:'Qui est derrière {B}',
+ bio1:"Quatorze ans dans la transformation numérique. Aujourd'hui, je dirige une équipe applications et IA dans une grande ONG internationale : des outils utilisés chaque jour par des équipes dans plus de 40 pays.",
+ bio2:"Avant cela, j'ai lancé le paiement mobile dans plusieurs pays d'Afrique pour un grand opérateur télécom, dirigé les produits d'une fintech ouest-africaine, puis l'équipe paiements d'une plateforme de streaming musical.",
+ bio3:"En parallèle, je construis des sites, des apps et des agents IA pour des associations, des familles, des clubs et des petites entreprises. {B}, c'est cette énergie mise à votre service.",
+ track:[['Apps, automatisations et agents IA','Low-code, données, IA générative, en production sur le terrain'],['Paiement mobile et fintech','Déploiements dans plusieurs pays, équipes en Afrique, Inde, Europe, Chine'],['Produit et partenariats','Feuilles de route, équipes de Product Owners et de développeurs'],["Engagé pour l'océan",'Cofondateur d\'une association de protection du littoral']],
+ tiles:['Parcours et recommandations','Le plus rapide pour un premier échange','Pour un cahier des charges ou un devis'],
+ briefT:'Préparer votre message',briefD:'Cochez ce qui vous intéresse, décrivez votre projet en deux lignes : le message est prêt pour WhatsApp ou à copier dans un email.',
+ msgLabel:'Votre projet en quelques mots',msgPh:'Ex. : un site pour notre association avec une boutique et un espace membres.',sendWa:'Ouvrir dans WhatsApp',copyMsg:'Copier le message',
+ foot1:'{b} · sites, apps, IA, cloud · Paris',foot2:'Tarifs indicatifs, hors taxes.',
+ cats:['Tous','Sites','Applications','Jeux'],catsAria:'Filtrer les projets',forWho:'Pour qui :',online:'Voir en ligne ↗',
+ qFor:(n) => 'devis pour ' + n + ' personne' + (n>1?'s':''),qSvc:'Service',qMonth:'Par mois',qFlat:'forfait',qPers:'pers.',
+ qDisc:(k) => 'Remise équipe de ' + k + ' personnes et plus',qNote:(w) => 'Tarifs indicatifs hors taxes, à confirmer après un premier échange. Démarrage : ' + w.toLowerCase() + '.',
+ qSub:'Votre abonnement {b}',qPer:(p) => 'par mois, hors taxes · soit ' + p + ' par personne',
+ qIncl:['Mise en place incluse, sans frais de départ','Migration depuis votre fournisseur actuel','Engagement 12 mois, puis sans engagement','Un interlocuteur unique'],
+ qOk:'Valider ce devis',qCopy:'Copier',qEmpty:'Cochez au moins un besoin pour voir votre devis.',
+ qMsg:(b,n,L,w,t) => 'Bonjour,\nJe souhaite passer chez ' + b + '.\nÉquipe : ' + n + ' personne' + (n>1?'s':'') + '\nBesoins : ' + L + '\nDémarrage : ' + w + '\nDevis indicatif : ' + t + ' HT / mois.\n\nPouvez-vous me recontacter ?',
+ redMsg:(m) => "Bonjour,\nJ'ai pris la pilule rouge, mais je veux bien être recontacté plus tard.\nMon email : " + m,
+ hello:'Bonjour,',interest:'Je suis intéressé·e par : ',bye:'À bientôt !',
+ waOpen:"WhatsApp s'ouvre avec votre message. Sinon, copiez-le :",copied:'Copié.',selectCopy:'Sélectionnez le texte pour le copier.',mockAria:"Aperçu redessiné de l'application Foxerie",shotAlt:"Capture d'écran de "},
+en:{navHome:'Home',navProj:'Projects',navContact:'Contact',conn:'connection established',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
+ st1:'projects in production',st2:'languages shipped',st3:'countries',st3v:'France · Senegal · Philippines',st4:'first screen',st4v:'within days',
+ type:'{b} designs, builds and runs your websites, apps, AI, cloud and email. One monthly subscription, one point of contact.',
+ choicePrompt:'time to choose',choiceTitle:'Do you stay with your current provider, or switch to {B}?',
+ blueT:'Blue pill',blueD:'I switch to {B}. Show me what it would cost.',redT:'Red pill',redD:'I stay with my current provider.',
+ quizPrompt:'express quote, in 30 seconds',qEmp:'How many people are on your team?',qEmpAria:'Number of people',qNeeds:'What do you need?',qWhen:'When?',
+ when:['As soon as possible','In 1 to 3 months','Just looking'],
+ redPrompt:'choice saved',redTitle:'Too bad. You could have saved money.',redText:'If you change your mind, leave your email: we will get back in touch whenever you like, no strings attached.',redLabel:'Your email',redPh:'you@company.com',redBtn:'Get in touch later',
+ svcTitle:'What I build',svcLede:'One point of contact for the idea, the design, the code and the hosting.',lastTitle:'Latest projects',allProj:'All projects',
+ projPrompt:'ls ./projects',projTitle:'Projects',projLede:'Non-profits, family businesses, consultancies, clubs, personal apps and games. All of them are live and in daily use.',
+ whoTitle:'Who is behind {B}',
+ bio1:'Fourteen years in digital transformation. Today I lead an applications and AI team at a large international NGO: tools used every day by teams in more than 40 countries.',
+ bio2:'Before that, I launched mobile money in several African countries for a major telecom operator, ran products at a West African fintech, then led the payments team of a music streaming platform.',
+ bio3:'Alongside, I build websites, apps and AI agents for non-profits, families, clubs and small businesses. {B} puts that energy to work for you.',
+ track:[['Apps, automation and AI agents','Low-code, data, generative AI, in production in the field'],['Mobile money and fintech','Rollouts in several countries, teams in Africa, India, Europe, China'],['Product and partnerships','Roadmaps, teams of Product Owners and developers'],['Committed to the ocean','Co-founder of a coastal protection non-profit']],
+ tiles:['Background and recommendations','The fastest way to a first chat','For a brief or a quote'],
+ briefT:'Prepare your message',briefD:'Tick what interests you and describe your project in two lines: the message is ready for WhatsApp or to paste into an email.',
+ msgLabel:'Your project in a few words',msgPh:'E.g. a website for our non-profit with a shop and a members area.',sendWa:'Open in WhatsApp',copyMsg:'Copy the message',
+ foot1:'{b} · websites, apps, AI, cloud · Paris',foot2:'Indicative prices, excluding VAT.',
+ cats:['All','Websites','Apps','Games'],catsAria:'Filter projects',forWho:'Who it is for:',online:'See it live ↗',
+ qFor:(n) => 'quote for ' + n + ' ' + (n>1?'people':'person'),qSvc:'Service',qMonth:'Per month',qFlat:'flat fee',qPers:'people',
+ qDisc:(k) => 'Team discount, ' + k + ' people or more',qNote:(w) => 'Indicative prices excluding VAT, to be confirmed after a first call. Start: ' + w.toLowerCase() + '.',
+ qSub:'Your {b} subscription',qPer:(p) => 'per month, excl. VAT · ' + p + ' per person',
+ qIncl:['Setup included, no upfront fee','Migration from your current provider','12-month commitment, then cancel anytime','A single point of contact'],
+ qOk:'Accept this quote',qCopy:'Copy',qEmpty:'Tick at least one need to see your quote.',
+ qMsg:(b,n,L,w,t) => 'Hello,\nI would like to switch to ' + b + '.\nTeam: ' + n + ' ' + (n>1?'people':'person') + '\nNeeds: ' + L + '\nStart: ' + w + '\nIndicative quote: ' + t + ' excl. VAT / month.\n\nCould you get back to me?',
+ redMsg:(m) => 'Hello,\nI took the red pill, but I am happy to be contacted later.\nMy email: ' + m,
+ hello:'Hello,',interest:'I am interested in: ',bye:'Talk soon!',
+ waOpen:'WhatsApp opens with your message. Otherwise, copy it:',copied:'Copied.',selectCopy:'Select the text to copy it.',mockAria:'Redrawn preview of the Foxerie app',shotAlt:'Screenshot of '}
+};
+
+const ICON = {
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg>',
+  app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+  ia:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>',
+  cloud:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 18.5h10a4 4 0 0 0 .6-8 5.5 5.5 0 0 0-10.6-1.3A4.7 4.7 0 0 0 7 18.5z"/></svg>',
+  tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2.2"/><circle cx="14" cy="18" r="2.2"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6.5l9 6.5 9-6.5"/></svg>',
+  in:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="2.5" width="19" height="19" rx="3"/><path d="M7.5 10.5v6M7.5 7.5v.01M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20l1.2-4A8.5 8.5 0 1 1 8.4 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9c-1-.4-2.4-1.8-2.8-2.8l.9-1-1-2z"/></svg>'
+};
+const SERVICES = [
+  ['web',{fr:['Sites web','Vitrines, sites associatifs, boutiques, multilingues. Rapides, accessibles, faciles à mettre à jour.'],en:['Websites','Showcase sites, non-profit sites, shops, multilingual. Fast, accessible, easy to update.']}],
+  ['app',{fr:['Applications','Caisse, réservations, espaces membres, RH, finance : des apps web qui marchent sur téléphone.'],en:['Apps','Point of sale, bookings, members areas, HR, finance: web apps that work on a phone.']}],
+  ['ia',{fr:['IA',"Assistants, reconnaissance d'images, tri et résumé de documents, veille automatique branchée sur vos outils."],en:['AI','Assistants, image recognition, document sorting and summaries, automated monitoring wired into your tools.']}],
+  ['cloud',{fr:['Cloud','Bases de données, connexion Google, paiements, fonctions serveur, sauvegardes et hébergement.'],en:['Cloud','Databases, Google sign-in, payments, server functions, backups and hosting.']}],
+  ['tool',{fr:['Outils internes','Google Sheets, AppSheet, Power Apps, automatisations : vos tableurs deviennent de vrais outils.'],en:['Internal tools','Google Sheets, AppSheet, Power Apps, automation: your spreadsheets become real tools.']}],
+  ['mail',{fr:['Email et domaines','Nom de domaine, adresses pro, envoi automatique de factures, SMS, newsletters.'],en:['Email and domains','Domain names, business addresses, automatic invoice delivery, SMS, newsletters.']}]
+];
+const P = [
+  {id:'surfrider',name:'Surfrider Foundation Sénégal',cat:'site',img:'img/surfrider.jpg',url:'https://quentin-ravignan.github.io/surfrider/',tags:['Carte / Map','Wave','Google Sheets','AppSheet','WO · FR · EN'],
+   fr:{kind:'Site associatif + espace membres',for:'Une association de protection du littoral à Dakar, ses bénévoles, ses partenaires et le grand public.',
+     feat:["Carte en direct de la qualité de l'eau sur 6 plages de Dakar, avec l'historique des prélèvements",'Site en wolof, français et anglais','Boutique avec paiement Wave, commandes sur WhatsApp','Espace membres avec connexion Google : finances, tableau de bord et trésorerie, gestion des projets','Veille automatique des actualités et des financements, mise à jour chaque jour','Un jeu de surf en 3D pour sensibiliser']},
+   en:{kind:'Non-profit website + members area',for:'A coastal protection non-profit in Dakar, its volunteers, its partners and the public.',
+     feat:['Live map of water quality on 6 Dakar beaches, with sampling history','Website in Wolof, French and English','Shop with Wave mobile payment, orders via WhatsApp','Members area with Google sign-in: finances, dashboard and cash flow, project management','Automated news and funding monitoring, updated daily','A 3D surf game to raise awareness']}},
+  {id:'ravignan',name:'Domaine de Ravignan',cat:'app',img:'img/ravignan.jpg',url:'https://app.armagnac-ravignan.com/',tags:['Supabase','SumUp','PWA','SMS'],
+   fr:{kind:'Application de caisse et de gestion',for:"Une maison d'armagnac familiale : les vendeurs sur les ventes privées et les administrateurs du domaine.",
+     feat:['Caisse et stock des ventes privées, sur téléphone','Factures numérotées envoyées automatiquement par email ou SMS','Paiement par carte avec SumUp, avoirs et remboursements','Fichier clients, prospection B2B et tableau de bord des ventes',"Remerciements et demandes d'avis envoyés une semaine après chaque vente",'Connexion Google ou email, droits par rôle'],
+     priv:"Application privée : l'adresse mène à l'écran de connexion."},
+   en:{kind:'Point of sale and management app',for:'A family-owned armagnac house: sellers at private sales and the estate administrators.',
+     feat:['Point of sale and stock for private sales, on a phone','Numbered invoices sent automatically by email or SMS','Card payments with SumUp, credit notes and refunds','Customer file, B2B prospecting and sales dashboard','Thank-you and review requests sent one week after each sale','Google or email sign-in, role-based access'],
+     priv:'Private app: the link opens the sign-in screen.'}},
+  {id:'alab',name:'Alab Partners',cat:'site',img:'img/alab.jpg',url:'https://quentin-ravignan.github.io/AlabPartners/',tags:['EN · FIL','Google Drive','Excel'],
+   fr:{kind:'Site de cabinet + espace privé',for:'Un cabinet de conseil en éducation aux Philippines, ses clients institutionnels et ses bailleurs.',
+     feat:['Site vitrine bilingue anglais / filipino avec vidéo plein écran',"Espace privé avec connexion Google : projets, finances, appels d'offres, vivier de talents",'Import du classeur Excel des finances dans un Google Sheet partagé',"Veille quotidienne des appels d'offres éducation en Asie"]},
+   en:{kind:'Consultancy website + private workspace',for:'An education consultancy in the Philippines, its institutional clients and donors.',
+     feat:['Bilingual English / Filipino website with a full-screen video','Private workspace with Google sign-in: projects, finances, tenders, talent pool','Import of the finance Excel workbook into a shared Google Sheet','Daily monitoring of education tenders across Asia']}},
+  {id:'cocolove',name:'Cocolove',cat:'site',img:'img/cocolove.jpg',url:'https://quentin-ravignan.github.io/Cocolove/',tags:['Illustration','Live weather','Map','EN · FIL'],
+   fr:{kind:'Site de parrainage',for:'Une ferme familiale de cocotiers nains à Mindanao et les parrains qui veulent la soutenir.',
+     feat:["Adoption d'un cocotier avec trois formules, de 1 à 10 $ par mois",'Votre arbre en « tamagotchi » : nom, croissance, première récolte','Météo en direct de la ferme et caméra','Carte satellite de la parcelle','Site en anglais et en filipino']},
+   en:{kind:'Sponsorship website',for:'A family farm of dwarf coconut trees in Mindanao and the sponsors who support it.',
+     feat:['Adopt a coconut tree with three plans, from $1 to $10 a month','Your tree as a "tamagotchi": name, growth, first harvest','Live farm weather and camera','Satellite map of the plot','Website in English and Filipino']}},
+  {id:'roulettes',name:'Roulettes Club',cat:'site',img:'img/roulettes.jpg',url:'https://roulettes.club/',tags:['Firebase','Animation','Games'],
+   fr:{kind:'Site de club + espace adhérents',for:'Un club de skate pour les filles à Paris 19e, les familles des riders et la coach.',
+     feat:["Une rue illustrée qu'on explore : le club, les cours, le shop, les spots",'Inscriptions en ligne, fiche famille et personnes autorisées à récupérer les enfants','Charte du club en vidéo animée, signée en ligne','Espace adhérents : riders, paiements, tarifs, partenaires','Mini-jeux de skate et plan des spots']},
+   en:{kind:'Club website + members area',for:"A girls' skateboarding club in Paris, the riders' families and the coach.",
+     feat:['An illustrated street to explore: the club, classes, shop, spots','Online sign-up, family file and people allowed to pick children up','Club charter as an animated video, signed online','Members area: riders, payments, prices, partners','Skate mini-games and a map of spots']}},
+  {id:'foxerie',name:'Foxerie',cat:'app',img:'',url:'',tags:['Google Sheets','Apps Script'],
+   fr:{kind:'Application de maison',for:"Un couple qui vient d'acheter une maison et partage le quotidien, le budget et les travaux.",
+     feat:["Tâches à deux, chacun sa colonne et une pour l'artisan",'Budget commun et suivi des comptes',"Montage financier de l'achat, prêt et factures de travaux",'Suivi des heures de babysitting, déclarées depuis le téléphone'],priv:'Application privée : aperçu redessiné, sans les données du foyer.'},
+   en:{kind:'Home app',for:'A couple who just bought a house and share daily chores, budget and renovation.',
+     feat:['Shared chores, one column each and one for the contractor','Joint budget and account tracking','Purchase financing, mortgage and renovation invoices','Babysitting hours, logged from a phone'],priv:"Private app: redrawn preview, without the household's data."}},
+  {id:'diamant',name:'Diamant',cat:'app',img:'img/diamant.jpg',phone:true,url:'https://quentin-ravignan.github.io/diamant/',tags:['Vision AI','Firebase','Map','Mobile'],
+   fr:{kind:'Application mobile pour disquaires',for:'Les amateurs de vinyles qui chinent, et les disquaires de quartier.',
+     feat:["Recherche d'albums dans tout le catalogue iTunes","Scan d'une pochette : la photo suffit à reconnaître l'album (IA de vision)",'Discothèque personnelle synchronisée sur votre compte','Carte des disquaires proches (OpenStreetMap)','Liens directs vers Discogs, Leboncoin et Fnac']},
+   en:{kind:'Mobile app for record lovers',for:'Vinyl lovers who dig for records, and neighbourhood record shops.',
+     feat:['Album search across the whole iTunes catalogue','Scan a sleeve: a photo is enough to recognise the album (vision AI)','Personal record collection synced to your account','Map of nearby record shops (OpenStreetMap)','Direct links to Discogs, Leboncoin and Fnac']}},
+  {id:'sba',name:'SBA vs Michel',cat:'jeu',img:'img/sba.jpg',url:'https://quentin-ravignan.github.io/SBA/',tags:['WebGL','Online multiplayer','Game'],
+   fr:{kind:'Jeu de combat en 3D',for:'La Surf & Beer Association : un jeu pour le groupe, ses soirées et ses blagues.',
+     feat:['Combats en 3D dans le navigateur, avec les membres du club en personnages',"Solo contre l'ordinateur, duo sur le même écran ou duo en ligne",'Phase de surf, puis bagarre au bar','Coups spéciaux, voix, boutique de planches et plusieurs spots']},
+   en:{kind:'3D fighting game',for:'The Surf & Beer Association: a game for the crew, its parties and its jokes.',
+     feat:['3D fights in the browser, with club members as characters','Solo against the computer, two players on one screen or online','A surf round, then a bar brawl','Special moves, voices, a board shop and several spots']}}
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+let lang = ['fr','en'].includes(store.get('lang')) ? store.get('lang') : ((navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+let brand = NAMES.includes(store.get('brand')) ? store.get('brand') : NAMES[0];
+const t = (k) => T[lang][k];
+const fill = (s) => s.replace(/\{B\}/g, '<span data-brand>' + esc(brand) + '</span>').replace(/\{b\}/g, esc(brand));
+const eur = (n) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-IE', {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(n));
+
+/* ---------- Pluie de code ---------- */
+const cv = $('rain'), cx = cv.getContext('2d');
+const GL = 'アカサタナハマヤラワイキシチニヒミリウクスツヌフムユルエケセテネヘメレオコソトノホモヨロ0123456789QFACTORY<>/{}=+*';
+let cols = [], fs = 16, W = 0, H = 0, burst = 0;
+function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); fs = W < 600 ? 13 : 16; cols = Array.from({length: Math.ceil(W/fs)}, () => ({y: Math.random()*-H/fs, v: .35 + Math.random()*.75})); cx.fillStyle = '#020a1c'; cx.fillRect(0,0,W,H); }
+function rain(){
+  cx.fillStyle = 'rgba(2,10,28,.09)'; cx.fillRect(0,0,W,H);
+  cx.font = '600 ' + fs + 'px "JetBrains Mono", monospace';
+  for (let i = 0; i < cols.length; i++) {
+    const c = cols[i], x = i*fs, y = c.y*fs;
+    cx.fillStyle = burst > 0 && Math.random() < .5 ? '#ff6b79' : '#d4e6ff';
+    cx.shadowColor = '#2f7bff'; cx.shadowBlur = 8;
+    cx.fillText(GL[(Math.random()*GL.length)|0], x, y);
+    cx.shadowBlur = 0; cx.fillStyle = 'rgba(47,123,255,.75)';
+    cx.fillText(GL[(Math.random()*GL.length)|0], x, y - fs);
+    c.y += c.v * (burst > 0 ? 2.2 : 1);
+    if (y > H && Math.random() > .975) { c.y = 0; c.v = .35 + Math.random()*.75; }
+  }
+  if (burst > 0) burst--;
+}
+size(); addEventListener('resize', size);
+if (reduce) { for (let k = 0; k < 60; k++) rain(); }
+else { let last = 0; const loop = (ts) => { if (ts - last > 33 && !document.hidden) { rain(); last = ts; } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+/* ---------- Effets texte ---------- */
+function scramble(el, text){
+  if (reduce) { el.textContent = text; return; }
+  const chars = 'アカサタナ01<>/#*QFX'; let f = 0; const total = 22;
+  clearInterval(el._t);
+  el._t = setInterval(() => {
+    f++;
+    el.textContent = text.split('').map((c,i) => c === ' ' ? ' ' : (i < (f/total)*text.length ? c : chars[(Math.random()*chars.length)|0])).join('');
+    if (f >= total) { clearInterval(el._t); el.textContent = text; }
+  }, 35);
+}
+let typeT;
+function typeLine(){
+  const el = $('type'), txt = t('type').replace(/\{b\}/g, brand);
+  clearInterval(typeT);
+  if (reduce) { el.textContent = txt; return; }
+  let i = 0; el.textContent = '';
+  typeT = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(typeT); }, 22);
+}
+
+/* ---------- Rendu des textes ---------- */
+function applyText(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = fill(t(el.dataset.i18n)); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-brand]').forEach(el => el.textContent = brand);
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  $('chips').setAttribute('aria-label', t('catsAria'));
+  $('svc').innerHTML = SERVICES.map(([i,d]) => '<article>' + ICON[i] + '<h3>' + d[lang][0] + '</h3><p>' + d[lang][1] + '</p></article>').join('');
+  $('strip').innerHTML = P.filter(p => p.img && !p.phone).map(p => '<a href="#projets" data-go="' + p.id + '"><div class="shot"><img loading="lazy" src="' + p.img + '" alt=""></div><span>' + esc(p.name) + '</span><small>' + esc(p[lang].kind) + '</small></a>').join('');
+  $('track').innerHTML = t('track').map(([b,s]) => '<li><b>' + esc(b) + '</b><span>' + esc(s) + '</span></li>').join('');
+  const whenVal = document.querySelector('#when input:checked')?.dataset.i ?? '0';
+  $('when').innerHTML = t('when').map((w,i) => '<label><input type="radio" name="when" value="' + esc(w) + '" data-i="' + i + '"' + (String(i) === whenVal ? ' checked' : '') + '>' + esc(w) + '</label>').join('');
+  const checked = new Set([...document.querySelectorAll('#needs input:checked')].map(i => i.value));
+  const init = checked.size ? checked : picked;
+  $('needs').innerHTML = NEEDS.map(n => '<label><input type="checkbox" value="' + n.id + '"' + (init.has(n.id) ? ' checked' : '') + '><span><b>' + esc(n[lang][0]) + '</b><small>' + esc(n[lang][1]) + '</small></span></label>').join('');
+  const pk = new Set([...document.querySelectorAll('#pick input:checked')].map(i => i.dataset.k));
+  $('pick').innerHTML = SERVICES.map(([k,d]) => '<label><input type="checkbox" data-k="' + k + '" value="' + esc(d[lang][0]) + '"' + (pk.has(k) ? ' checked' : '') + '>' + esc(d[lang][0]) + '</label>').join('');
+  renderList(); renderTiles(); typeLine(); setTitle();
+  if (!$('blue').hidden) renderQuote();
+}
+
+/* ---------- Nom et langue ---------- */
+const sel = $('brandSel');
+sel.innerHTML = NAMES.map(n => '<option>' + esc(n) + '</option>').join('');
+sel.value = brand;
+sel.addEventListener('change', () => { burst = 30; brand = sel.value; store.set('brand', brand); applyText(); scramble($('h1'), brand); });
+document.querySelector('.lang').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === lang) return;
+  lang = b.dataset.l; store.set('lang', lang); burst = 20; applyText();
+  document.querySelectorAll('#p-' + page + ' [data-scr]').forEach(el => scramble(el, el.textContent));
+});
+
+/* ---------- Projets ---------- */
+const CATS = ['tous','site','app','jeu'];
+let cat = 'tous';
+const mock = () => '<div class="mock" role="img" aria-label="' + esc(t('mockAria')) + '"><header>Foxerie</header><div class="cols">' + (lang === 'fr' ? ['À faire','À deux','Travaux'] : ['To do','Together','Renovation']).map((x,k) => '<div class="col"><b>' + x + '</b><i></i><i class="d"></i><i></i>' + (k===1?'<i></i><i class="d"></i>':'') + '</div>').join('') + '</div></div>';
+const visual = (p) => '<div class="shot' + (p.phone?' phone':'') + '">' + (p.img ? '<img loading="lazy" src="' + p.img + '" alt="' + esc(t('shotAlt') + p.name) + '">' : mock()) + '</div>';
+function renderList(){
+  $('chips').innerHTML = CATS.map((k,i) => '<button class="chip" type="button" data-c="' + k + '" aria-pressed="' + (k===cat) + '">' + t('cats')[i] + '</button>').join('');
+  $('list').innerHTML = P.filter(p => cat==='tous' || p.cat===cat).map(p => { const L = p[lang];
+    return '<article class="proj" id="pr-' + p.id + '">' + visual(p) + '<div>' +
+    '<span class="kind">' + esc(L.kind) + '</span><h3>' + esc(p.name) + '</h3>' +
+    '<p class="for"><b>' + t('forWho') + '</b> ' + esc(L.for) + '</p>' +
+    '<ul>' + L.feat.map(f => '<li>' + esc(f) + '</li>').join('') + '</ul>' +
+    '<div class="tags">' + p.tags.map(x => '<span>' + esc(x) + '</span>').join('') + '</div>' +
+    (p.url ? '<a class="btn" href="' + p.url + '" target="_blank" rel="noopener">' + t('online') + '</a>' : '') +
+    (L.priv ? '<p class="priv" style="margin-top:12px">' + esc(L.priv) + '</p>' : '') + '</div></article>'; }).join('');
+}
+$('chips').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; renderList(); });
+
+/* ---------- Pilules ---------- */
+const blue = $('blue'), red = $('red');
+function choose(which){
+  burst = 40;
+  $('pillBlue').setAttribute('aria-pressed', which === 'blue');
+  $('pillRed').setAttribute('aria-pressed', which === 'red');
+  blue.hidden = which !== 'blue'; red.hidden = which !== 'red';
+  if (which === 'blue') renderQuote();
+  (which === 'blue' ? blue : red).scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
+}
+$('pillBlue').addEventListener('click', () => choose('blue'));
+$('pillRed').addEventListener('click', () => choose('red'));
+
+/* ---------- Questionnaire et devis ---------- */
+const saved = (() => { try { return JSON.parse(store.get('quiz') || '{}'); } catch { return {}; } })();
+const picked = new Set(saved.needs || ['mail','site','cloud']);
+if (saved.n) { $('empN').value = saved.n; $('empR').value = Math.min(200, saved.n); }
+function headcount(){ const n = Math.round(Number($('empN').value)); return Math.min(2000, Math.max(1, isFinite(n) ? n : 1)); }
+function renderQuote(){
+  const n = headcount();
+  const L = NEEDS.filter(x => document.querySelector('#needs input[value="' + x.id + '"]')?.checked).map(x => ({...x, cost: x.base + x.perUser*n}));
+  const sub = L.reduce((s,x) => s + x.cost, 0), disc = DISCOUNT(n), tot = sub*(1-disc);
+  const when = document.querySelector('#when input:checked')?.value || t('when')[0];
+  store.set('quiz', JSON.stringify({n, needs: L.map(x => x.id)}));
+  if (!L.length) { $('quote').innerHTML = '<p class="empty">' + t('qEmpty') + '</p>'; return; }
+  const detail = (x) => [x.base ? eur(x.base) + ' ' + t('qFlat') : '', x.perUser ? eur(x.perUser) + ' × ' + n + ' ' + t('qPers') : ''].filter(Boolean).join(' + ');
+  $('quote').innerHTML =
+    '<div><p class="prompt">' + t('qFor')(n) + '</p><table style="margin-top:10px"><thead><tr><th>' + t('qSvc') + '</th><th class="n">' + t('qMonth') + '</th></tr></thead><tbody>' +
+    L.map(x => '<tr><td>' + esc(x[lang][0]) + '<small>' + detail(x) + '</small></td><td class="n">' + eur(x.cost) + '</td></tr>').join('') +
+    (disc ? '<tr><td>' + t('qDisc')(n >= 50 ? 50 : 20) + '<small>−' + Math.round(disc*100) + ' %</small></td><td class="n">−' + eur(sub*disc) + '</td></tr>' : '') +
+    '</tbody></table><p class="note">' + esc(t('qNote')(when)) + '</p></div>' +
+    '<div class="total"><p>' + fill(t('qSub')) + '</p><div class="big">' + eur(tot) + '</div><p>' + t('qPer')(eur(tot/n)) + '</p>' +
+    '<ul>' + t('qIncl').map(x => '<li>' + x + '</li>').join('') + '</ul>' +
+    '<div class="cta" style="margin-top:8px"><button class="btn main" type="button" id="sendQ">' + t('qOk') + '</button><button class="btn" type="button" id="copyQ">' + t('qCopy') + '</button></div><div class="out" id="qOut" aria-live="polite"></div></div>';
+  const text = () => t('qMsg')(brand, n, L.map(x => x[lang][0]).join(', '), when, eur(tot));
+  $('sendQ').onclick = () => send(text(), $('qOut'));
+  $('copyQ').onclick = () => copy(text(), $('qOut'));
+}
+$('empR').addEventListener('input', () => { $('empN').value = $('empR').value; renderQuote(); });
+$('empN').addEventListener('input', () => { $('empR').value = Math.min(200, headcount()); renderQuote(); });
+$('quiz').addEventListener('change', renderQuote);
+$('quiz').addEventListener('submit', (e) => e.preventDefault());
+
+/* ---------- Envoi : WhatsApp, sinon copie ---------- */
+function openLink(href){ const a = document.createElement('a'); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.click(); }
+function send(text, out){
+  out.classList.add('on');
+  openLink('https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(text));
+  out.textContent = t('waOpen') + '\n\n' + text;
+}
+async function copy(text, out){ out.classList.add('on'); try { await navigator.clipboard.writeText(text); out.textContent = text + '\n\n' + t('copied'); } catch { out.textContent = text + '\n\n' + t('selectCopy'); } }
+$('redForm').addEventListener('submit', (e) => { e.preventDefault(); send(t('redMsg')($('redMail').value.trim()), $('redOut')); });
+
+/* ---------- Contact ---------- */
+const phone = (n) => '+' + n.replace(/^33(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, '33 $1 $2 $3 $4 $5');
+function renderTiles(){
+  const d = t('tiles'), mail = email();
+  const tiles = [
+    ['in','LinkedIn', 'linkedin.com/in/quentin-de-ravignan', CONTACT.linkedin, d[0]],
+    ['wa','WhatsApp', phone(CONTACT.whatsapp), 'https://wa.me/' + CONTACT.whatsapp, d[1]],
+    ['mail','Email', mail, 'mailto:' + mail, d[2]]
+  ];
+  $('tiles').innerHTML = tiles.map(([i,ti,v,h,ds]) => '<a class="tile" href="' + esc(h) + '" target="_blank" rel="noopener">' + ICON[i] + '<h3>' + ti + '</h3><p>' + ds + '</p><p style="color:var(--ink);margin-top:10px;font-family:var(--mono)">' + esc(v) + '</p></a>').join('');
+}
+const compose = () => {
+  const s = [...document.querySelectorAll('#pick input:checked')].map(i => i.value), m = $('msg').value.trim();
+  return t('hello') + '\n' + (s.length ? t('interest') + s.join(', ') + '.\n' : '') + (m ? '\n' + m + '\n' : '') + '\n' + t('bye');
+};
+$('brief').addEventListener('submit', (e) => { e.preventDefault(); send(compose(), $('out')); });
+$('copy').addEventListener('click', () => copy(compose(), $('out')));
+
+/* ---------- Navigation ---------- */
+const nav = $('nav');
+let page = '';
+function setTitle(){ document.title = page === 'projets' ? t('navProj') + ' · ' + brand : page === 'contact' ? t('navContact') + ' · ' + brand : brand; }
+function route(){
+  const h = location.hash.slice(1);
+  const next = ['projets','contact'].includes(h) ? h : 'accueil';
+  if (next !== page) {
+    page = next;
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'p-' + page));
+    document.querySelectorAll('.links a').forEach(a => { if (a.dataset.p === page) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    document.body.classList.toggle('home', page === 'accueil');
+    if (h !== 'choix') scrollTo(0, 0);
+    document.querySelectorAll('#p-' + page + ' [data-scr]').forEach(el => scramble(el, el.textContent));
+    burst = 20; setTitle();
+  }
+  if (h === 'choix') $('choix').scrollIntoView();
+  onScroll();
+}
+function onScroll(){ nav.classList.toggle('solid', scrollY > 40 || page !== 'accueil'); }
+addEventListener('hashchange', route);
+addEventListener('scroll', onScroll, {passive:true});
+$('strip').addEventListener('click', (e) => {
+  const a = e.target.closest('[data-go]'); if (!a) return; e.preventDefault();
+  location.hash = 'projets'; setTimeout(() => $('pr-' + a.dataset.go)?.scrollIntoView(), 60);
+});
+applyText();
+route();
+scramble($('h1'), brand);
+}
+</script>
+</body>
+</html>
