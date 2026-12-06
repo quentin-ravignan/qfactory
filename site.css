@@ -203,3 +203,6 @@ body.warp #rain{z-index:200;opacity:1!important}
 body.warp .page,body.warp .nav,body.warp footer{opacity:0}
 body.warp{overflow:hidden}
 .stats{margin-top:clamp(40px,8vh,80px)}
+.who>div,.track{background:var(--bg2);padding:24px;border-radius:12px;border:1px solid var(--line);backdrop-filter:blur(4px)}
+.track{border-left:1px solid rgba(47,123,255,.5);padding-left:28px}
+.top .lede,.top .prompt{text-shadow:0 0 8px #020a1c,0 0 2px #020a1c}
