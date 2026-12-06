@@ -50,11 +50,18 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .hero h1{font-size:clamp(54px,11vw,150px);font-weight:800;letter-spacing:-.04em;line-height:.95}
 .type{font-family:var(--mono);font-size:clamp(16px,1.7vw,21px);color:#bcd2f5;margin-top:26px;min-height:3.2em;max-width:60ch}
 .type::after{content:"";display:inline-block;width:.6em;height:1.1em;margin-left:4px;vertical-align:-.15em;background:var(--glow);animation:blink 1s steps(1) infinite}
-.namer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px}
-.namer label{font:400 14px var(--mono);color:var(--mute)}
 .sel{position:relative}
-.sel select{appearance:none;min-height:48px;padding:0 46px 0 16px;border-radius:8px;border:1px solid rgba(47,123,255,.6);background:rgba(6,22,52,.9);color:#fff;font:600 16px var(--mono);cursor:pointer;box-shadow:0 0 24px -6px rgba(47,123,255,.7)}
-.sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border:solid var(--glow);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel select{appearance:none;min-height:40px;padding:0 26px 0 10px;border-radius:8px;border:1px solid var(--line);background:rgba(6,22,52,.7);color:var(--mute);font:500 12px var(--mono);cursor:pointer}
+.sel select:hover{color:#fff;border-color:rgba(47,123,255,.6)}
+.sel::after{content:"";position:absolute;right:10px;top:50%;width:5px;height:5px;border:solid var(--glow);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;align-content:center;padding:0 max(8vw,20px);font:400 clamp(16px,2.2vw,24px)/1.7 var(--mono);color:#7fb2ff;transition:opacity 1.2s;cursor:pointer}
+#intro.out{opacity:0;pointer-events:none}
+#intro p{margin:0;min-height:1.7em;text-shadow:0 0 12px rgba(47,123,255,.8)}
+#intro p.cur::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:3px;vertical-align:-.15em;background:#7fb2ff;animation:blink 1s steps(1) infinite}
+#skip{position:fixed;right:20px;bottom:20px;min-height:44px;padding:0 16px;border:1px solid rgba(127,178,255,.3);border-radius:8px;background:none;color:#5d7cad;font:500 13px var(--mono);cursor:pointer}
+body.intro{overflow:hidden}
+body.intro .page,body.intro .nav,body.intro footer{opacity:0}
+.page,.nav,footer{transition:opacity 1.2s}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;border:1px solid var(--line);text-decoration:none;background:rgba(6,22,52,.6);color:var(--ink);font:600 15px var(--mono);cursor:pointer}
 .btn.main{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 30px -6px var(--blue)}
@@ -189,24 +196,25 @@ footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 @media(max-width:700px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .shot{order:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px}.brand span{font-size:15px}.emp{grid-template-columns:minmax(0,1fr) 90px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caps,.brand i,.type::after{animation:none}.pill:hover{transform:none}}
-.right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .lang button{min-height:40px;min-width:44px;padding:0 10px;border:0;background:none;color:var(--mute);font:600 13px var(--mono);cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--blue);color:#fff}
-@media(max-width:600px){.nav{padding:10px 12px}.brand{display:none}.right{width:100%;justify-content:space-between;flex-wrap:nowrap}.links{flex-wrap:nowrap;gap:0}.links a{padding:10px 7px;font-size:14px}.lang button{min-width:38px;padding:0 6px}.hero{padding-top:100px}.top{padding-top:110px}}
+@media(max-width:600px){.nav{padding:10px 10px;gap:6px}.right{gap:6px;flex-wrap:nowrap}.links{flex-wrap:nowrap;gap:0}.links a{padding:10px 5px;font-size:13px}.sel select{max-width:92px;padding:0 20px 0 7px;font-size:11px}.sel::after{right:7px}.lang button{min-width:38px;padding:0 6px}.hero{padding-top:100px}.top{padding-top:110px}}
 </style>
 </head>
 <body class="home">
+<div id="intro" role="presentation"><div id="lines"></div><button id="skip" type="button"></button></div>
 <canvas id="rain" aria-hidden="true"></canvas>
 
 <nav class="nav" id="nav">
-  <a class="brand" href="#accueil"><i></i><span data-brand>Q Factory</span></a>
-  <div class="right">
-    <div class="links">
+  <div class="links">
       <a href="#accueil" data-p="accueil" data-i18n="navHome"></a>
       <a href="#projets" data-p="projets" data-i18n="navProj"></a>
       <a href="#contact" data-p="contact" data-i18n="navContact"></a>
-    </div>
+  </div>
+  <div class="right">
+    <div class="sel"><select id="brandSel" data-i18n-aria="nameLabel"></select></div>
     <div class="lang" role="group" aria-label="Langue / Language">
       <button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button>
     </div>
@@ -216,13 +224,8 @@ footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--m
 <!-- ACCUEIL -->
 <main class="page" id="p-accueil">
   <header class="hero"><div class="wrap" style="width:100%">
-    <p class="prompt" data-i18n="conn"></p>
     <h1 class="glow" id="h1">Q Factory</h1>
     <p class="type" id="type"></p>
-    <div class="namer">
-      <label for="brandSel" data-i18n="nameLabel"></label>
-      <div class="sel"><select id="brandSel"></select></div>
-    </div>
     <div class="cta">
       <a class="btn main" href="#choix" data-i18n="ctaPill"></a>
       <a class="btn" href="#projets" data-i18n="ctaProj"></a>
@@ -377,7 +380,7 @@ const DISCOUNT = (n) => n >= 50 ? .15 : n >= 20 ? .10 : 0;
 
 /* ---------- Textes FR / EN ({b} = nom de l'entreprise) ---------- */
 const T = {
-fr:{navHome:'Accueil',navProj:'Projets',navContact:'Contact',conn:'connexion établie',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
+fr:{navHome:'Accueil',navProj:'Projets',navContact:'Contact',intro:['Système en ligne.','Votre informatique pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
  st1:'projets en production',st2:'langues livrées',st3:'pays',st3v:'France · Sénégal · Philippines',st4:'premier écran',st4v:'en quelques jours',
  type:'{b} conçoit, code et fait tourner vos sites, apps, IA, cloud et emails. Un abonnement mensuel, un seul interlocuteur.',
  choicePrompt:"un choix s'impose",choiceTitle:'Vous restez chez votre fournisseur actuel, ou vous passez chez {B}&nbsp;?',
@@ -406,7 +409,7 @@ fr:{navHome:'Accueil',navProj:'Projets',navContact:'Contact',conn:'connexion ét
  redMsg:(m) => "Bonjour,\nJ'ai pris la pilule rouge, mais je veux bien être recontacté plus tard.\nMon email : " + m,
  hello:'Bonjour,',interest:'Je suis intéressé·e par : ',bye:'À bientôt !',
  waOpen:"WhatsApp s'ouvre avec votre message. Sinon, copiez-le :",copied:'Copié.',selectCopy:'Sélectionnez le texte pour le copier.',mockAria:"Aperçu redessiné de l'application Foxerie",shotAlt:"Capture d'écran de "},
-en:{navHome:'Home',navProj:'Projects',navContact:'Contact',conn:'connection established',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
+en:{navHome:'Home',navProj:'Projects',navContact:'Contact',intro:['System online.','Your IT could be simpler.','Another choice exists.','Come in.'],skip:'Skip',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
  st1:'projects in production',st2:'languages shipped',st3:'countries',st3v:'France · Senegal · Philippines',st4:'first screen',st4v:'within days',
  type:'{b} designs, builds and runs your websites, apps, AI, cloud and email. One monthly subscription, one point of contact.',
  choicePrompt:'time to choose',choiceTitle:'Do you stay with your current provider, or switch to {B}?',
@@ -705,7 +708,40 @@ $('strip').addEventListener('click', (e) => {
 });
 applyText();
 route();
-scramble($('h1'), brand);
+
+/* ---------- Intro sur écran noir ---------- */
+const intro = $('intro');
+let introDone = false;
+function endIntro(){
+  if (introDone) return; introDone = true;
+  try { sessionStorage.setItem('intro', '1'); } catch {}
+  document.body.classList.remove('intro');
+  intro.classList.add('out'); burst = 45;
+  setTimeout(() => intro.remove(), 1300);
+  scramble($('h1'), brand); typeLine();
+}
+let seen = false; try { seen = sessionStorage.getItem('intro') === '1'; } catch {}
+if (reduce || seen || location.hash.slice(1) === 'projets' || location.hash.slice(1) === 'contact') { intro.remove(); introDone = true; scramble($('h1'), brand); }
+else {
+  document.body.classList.add('intro');
+  $('skip').textContent = t('skip');
+  intro.addEventListener('click', endIntro);
+  addEventListener('keydown', function k(){ removeEventListener('keydown', k); endIntro(); });
+  clearInterval(typeT); $('type').textContent = '';
+  const box = $('lines'), L = t('intro');
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  (async () => {
+    await wait(900);
+    for (const line of L) {
+      if (introDone) return;
+      const p = document.createElement('p'); p.className = 'cur'; box.appendChild(p);
+      for (let i = 1; i <= line.length && !introDone; i++) { p.textContent = line.slice(0, i); await wait(45 + Math.random()*55); }
+      await wait(line === L[L.length-1] ? 1100 : 750);
+      p.className = '';
+    }
+    endIntro();
+  })();
+}
 }
 </script>
 </body>
