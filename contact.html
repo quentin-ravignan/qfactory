@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contactez-nous · Q Factory</title>
+<meta name="description" content="Sites web, applications, IA, cloud, outils internes et emails, conçus et livrés sur mesure, au mois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="" data-page="contact">
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<nav class="nav" id="nav">
+  <div class="links">
+      <a href="index.html" data-p="accueil" data-i18n="navHome"></a>
+      <a href="projets.html" data-p="projets" data-i18n="navProj"></a>
+      <a href="contact.html" data-p="contact" data-i18n="navContact"></a>
+  </div>
+  <div class="right">
+    <div class="sel"><select id="brandSel" data-i18n-aria="nameLabel"></select></div>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main class="page" id="p-contact">
+  <section class="band top"><div class="wrap">
+    <p class="prompt">whoami</p>
+    <h2 class="glow" data-scr style="margin-top:10px" data-i18n="contactUs"></h2>
+    <h3 style="margin-top:40px;font-size:clamp(22px,2.6vw,30px)" data-i18n="whoTitle"></h3>
+    <div class="who">
+      <div>
+        <p class="lede" data-i18n="bio1"></p>
+        <p class="lede" data-i18n="bio2"></p>
+        <p class="lede" data-i18n="bio3"></p>
+      </div>
+      <ul class="track" id="track"></ul>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div id="audit" style="margin-top:48px">
+    <div class="audit">
+      <div>
+        <span class="badge" data-i18n="auBadge"></span>
+        <h2 data-i18n="auTitle"></h2>
+        <p class="lede" data-i18n="auText"></p>
+        <div class="cta">
+          <button class="btn main" type="button" id="auBtn" data-i18n="auBtn"></button>
+        </div>
+        <div class="out" id="auOut" aria-live="polite"></div>
+      </div>
+      <ul id="auList"></ul>
+    </div>
+    </div>
+    <div class="brief">
+      <div>
+        <h3 style="font-size:26px" data-i18n="briefT"></h3>
+        <p class="lede" style="margin-top:12px" data-i18n="briefD"></p>
+      </div>
+      <form id="brief">
+        <div class="seg" id="pick"></div>
+        <label for="msg" class="priv" data-i18n="msgLabel"></label>
+        <textarea id="msg" data-i18n-ph="msgPh"></textarea>
+        <div class="cta" style="margin-top:0">
+          <button class="btn main" type="submit" data-i18n="sendWa"></button>
+          <button class="btn" type="button" id="copy" data-i18n="copyMsg"></button>
+        </div>
+        <div class="out" id="out" aria-live="polite"></div>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<footer>
+  <span data-i18n="foot1"></span>
+  <span data-i18n="foot2"></span>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>
