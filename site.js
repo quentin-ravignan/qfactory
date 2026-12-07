@@ -444,7 +444,7 @@ if (location.hash.startsWith('#pr-')) setTimeout(() => document.getElementById(l
 
 /* ---------- Bruits de terminal (synthétisés, aucun fichier audio) ---------- */
 const sfx = (() => {
-  let ctx = null, out = null, hum = null, on = false;
+  let ctx = null, out = null, on = false;
   function make(){
     if (ctx) return ctx;
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
@@ -463,37 +463,24 @@ const sfx = (() => {
       if (!make()) return false;
       try { await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 300))]); } catch {}
       on = ctx.state === 'running';
-      if (on && !hum){ // ronronnement grave de la machine
-        hum = ctx.createOscillator(); const g = ctx.createGain(), f = ctx.createBiquadFilter();
-        hum.type = 'sawtooth'; hum.frequency.value = 55; f.type = 'lowpass'; f.frequency.value = 180;
-        g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(.035, ctx.currentTime + 1.5);
-        hum.connect(f).connect(g).connect(out); hum.start(); hum._g = g;
-      }
       return on;
     },
-    key(){ // un caractère : clic bref + petit bip de données
-      if (!on) return; const t = ctx.currentTime;
-      const n = noise(.03), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = 'bandpass'; f.frequency.value = 2500 + Math.random() * 2500; f.Q.value = 1.2;
-      env(g, t, .001, .22, .03); n.connect(f).connect(g).connect(out); n.start(t); n.stop(t + .04);
-      const o = ctx.createOscillator(), g2 = ctx.createGain();
-      o.type = 'square'; o.frequency.value = [880, 1175, 1320, 1568, 1760, 2093][Math.random() * 6 | 0];
-      env(g2, t, .002, .035, .05); o.connect(g2).connect(out); o.start(t); o.stop(t + .06);
+    key(){ // un caractère : gazouillis électronique doux (glissement de fréquence rapide)
+      if (!on) return; const t = ctx.currentTime, base = 1900 + Math.random() * 700;
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+      o.type = 'triangle'; o.frequency.setValueAtTime(base * 1.35, t); o.frequency.exponentialRampToValueAtTime(base, t + .022);
+      f.type = 'lowpass'; f.frequency.value = 4200;
+      env(g, t, .002, .09, .045); o.connect(f).connect(g).connect(out); o.start(t); o.stop(t + .05);
+      const n = noise(.012), g2 = ctx.createGain(), f2 = ctx.createBiquadFilter();
+      f2.type = 'highpass'; f2.frequency.value = 6000; env(g2, t, .001, .03, .012);
+      n.connect(f2).connect(g2).connect(out); n.start(t); n.stop(t + .015);
     },
-    line(){ // fin de ligne : double bip descendant
-      if (!on) return; const t = ctx.currentTime;
-      [[1046, 0], [784, .07]].forEach(([fr, d]) => {
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = fr; env(g, t + d, .004, .08, .09);
-        o.connect(g).connect(out); o.start(t + d); o.stop(t + d + .1);
-      });
-    },
+    line(){},
     whoosh(){ // sortie : souffle numérique qui monte
       if (!on) return; const t = ctx.currentTime;
       const n = noise(1.1), f = ctx.createBiquadFilter(), g = ctx.createGain();
       f.type = 'bandpass'; f.Q.value = 3; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(5000, t + 1);
       env(g, t, .25, .18, 1.1); n.connect(f).connect(g).connect(out); n.start(t); n.stop(t + 1.1);
-      if (hum){ hum._g.gain.cancelScheduledValues(t); hum._g.gain.setValueAtTime(hum._g.gain.value, t); hum._g.gain.linearRampToValueAtTime(0, t + 1.2); hum.stop(t + 1.3); hum = null; }
     }
   };
 })();
