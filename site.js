@@ -27,7 +27,7 @@ fr:{team:'Espace équipe',navTech:'Technos',techPrompt:'cat ./stack',techTitle:'
  techLede:"Nous travaillons en vibe coding : nous décrivons à une IA de code ce que vous voulez, puis nous relisons, testons et mettons en ligne. Ce qui prenait des mois se fait en quelques jours. Et nous ne réinventons rien : nous assemblons les services que vous utilisez déjà.",
  why:[['Vibe coding','Claude écrit le code avec nous. Nous gardons la main sur l\'architecture, la sécurité et la qualité.'],['Rien à réinventer','Emails, paiements, cartes, messagerie, stockage : tout existe déjà. Nous branchons les meilleurs services entre eux.'],['Des connecteurs partout','API et connecteurs MCP relient vos outils entre eux et à l\'IA : un assistant qui lit vos emails, remplit vos tableurs, répond sur WhatsApp.'],['Vos comptes, votre nom','Les outils sont créés sur vos comptes. Si vous partez, tout reste chez vous.']],
  stackCats:['IA','Google, Microsoft, Apple et bureautique','Messagerie et réseaux','Cloud et données','Paiement et commerce','Automatisation et connecteurs','Sites et design'],
- techNote:'Les marques et logos cités appartiennent à leurs propriétaires. Nous les utilisons pour nos clients ; nous ne sommes affiliés à aucun d\'entre eux.',navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Système en ligne.','Votre informatique pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
+ techNote:'Les marques et logos cités appartiennent à leurs propriétaires. Nous les utilisons pour nos clients ; nous ne sommes affiliés à aucun d\'entre eux.',navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Système en ligne.','Votre informatique pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',sound:'Activer le son',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
  st1:'projets en production',st2:'langues livrées',st3:'pays',st3v:'France · Sénégal · Philippines',st4:'premier écran',st4v:'en quelques jours',
  type:'{b} conçoit, code et fait tourner vos sites, apps, IA, cloud et emails. Un abonnement mensuel, un seul interlocuteur.',
  choicePrompt:"un choix s'impose",choiceTitle:'Vous restez chez votre fournisseur actuel, ou vous passez chez {B}&nbsp;?',
@@ -63,7 +63,7 @@ en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technolo
  techLede:'We work with vibe coding: we describe what you want to an AI coding assistant, then review, test and ship. What used to take months takes days. And we reinvent nothing: we put together the services you already use.',
  why:[['Vibe coding','Claude writes the code with us. We stay in charge of architecture, security and quality.'],['Nothing to reinvent','Email, payments, maps, messaging, storage: it all exists. We wire the best services together.'],['Connectors everywhere','APIs and MCP connectors link your tools to each other and to AI: an assistant that reads your email, fills your spreadsheets, answers on WhatsApp.'],['Your accounts, your name','Tools are built on your own accounts. If you leave, everything stays with you.']],
  stackCats:['AI','Google, Microsoft, Apple and office','Messaging and social','Cloud and data','Payments and commerce','Automation and connectors','Websites and design'],
- techNote:'Brands and logos belong to their owners. We use them for our clients; we are not affiliated with any of them.',navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System online.','Your IT could be simpler.','Another choice exists.','Come in.'],skip:'Skip',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
+ techNote:'Brands and logos belong to their owners. We use them for our clients; we are not affiliated with any of them.',navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System online.','Your IT could be simpler.','Another choice exists.','Come in.'],skip:'Skip',sound:'Sound on',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
  st1:'projects in production',st2:'languages shipped',st3:'countries',st3v:'France · Senegal · Philippines',st4:'first screen',st4v:'within days',
  type:'{b} designs, builds and runs your websites, apps, AI, cloud and email. One monthly subscription, one point of contact.',
  choicePrompt:'time to choose',choiceTitle:'Do you stay with your current provider, or switch to {B}?',
@@ -99,7 +99,7 @@ pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTit
  techLede:'Trabalhamos com vibe coding: descrevemos para uma IA de código o que você quer, depois revisamos, testamos e colocamos no ar. O que levava meses leva dias. E não reinventamos nada: juntamos os serviços que você já usa.',
  why:[['Vibe coding','O Claude escreve o código com a gente. Nós cuidamos da arquitetura, da segurança e da qualidade.'],['Nada a reinventar','E-mail, pagamentos, mapas, mensagens, armazenamento: tudo já existe. Nós conectamos os melhores serviços.'],['Conectores em todo lugar','APIs e conectores MCP ligam suas ferramentas entre si e à IA: um assistente que lê seus e-mails, preenche suas planilhas, responde no WhatsApp.'],['Suas contas, seu nome','As ferramentas ficam nas suas contas. Se você sair, tudo continua com você.']],
  stackCats:['IA','Google, Microsoft, Apple e escritório','Mensagens e redes','Nuvem e dados','Pagamento e comércio','Automação e conectores','Sites e design'],
- techNote:'As marcas e logos citados pertencem aos seus donos. Nós os usamos para nossos clientes; não somos afiliados a nenhum deles.',navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Sistema online.','Sua TI poderia ser mais simples.','Existe outra escolha.','Entre.'],skip:'Pular',nameLabel:'nome da empresa',ctaPill:'Escolha sua pílula',ctaProj:'Ver os projetos',
+ techNote:'As marcas e logos citados pertencem aos seus donos. Nós os usamos para nossos clientes; não somos afiliados a nenhum deles.',navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Sistema online.','Sua TI poderia ser mais simples.','Existe outra escolha.','Entre.'],skip:'Pular',sound:'Ativar o som',nameLabel:'nome da empresa',ctaPill:'Escolha sua pílula',ctaProj:'Ver os projetos',
  st1:'projetos em produção',st2:'idiomas entregues',st3:'países',st3v:'França · Senegal · Filipinas',st4:'primeira tela',st4v:'em poucos dias',
  type:'{b} projeta, desenvolve e mantém seus sites, apps, IA, nuvem e e-mails. Uma assinatura mensal, um único contato.',
  choicePrompt:'hora de escolher',choiceTitle:'Você fica com seu fornecedor atual ou vem para a {B}?',
@@ -442,6 +442,62 @@ setTitle(); onScroll();
 document.querySelectorAll('[data-scr]').forEach(el => scramble(el, el.textContent));
 if (location.hash.startsWith('#pr-')) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 80);
 
+/* ---------- Bruits de terminal (synthétisés, aucun fichier audio) ---------- */
+const sfx = (() => {
+  let ctx = null, out = null, hum = null, on = false;
+  function make(){
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    ctx = new AC(); out = ctx.createGain(); out.gain.value = .55; out.connect(ctx.destination);
+    return ctx;
+  }
+  function noise(dur){
+    const b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const n = ctx.createBufferSource(); n.buffer = b; return n;
+  }
+  function env(g, t, a, peak, dur){ g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dur); }
+  return {
+    get on(){ return on; },
+    async start(){
+      if (!make()) return false;
+      try { await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 300))]); } catch {}
+      on = ctx.state === 'running';
+      if (on && !hum){ // ronronnement grave de la machine
+        hum = ctx.createOscillator(); const g = ctx.createGain(), f = ctx.createBiquadFilter();
+        hum.type = 'sawtooth'; hum.frequency.value = 55; f.type = 'lowpass'; f.frequency.value = 180;
+        g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(.035, ctx.currentTime + 1.5);
+        hum.connect(f).connect(g).connect(out); hum.start(); hum._g = g;
+      }
+      return on;
+    },
+    key(){ // un caractère : clic bref + petit bip de données
+      if (!on) return; const t = ctx.currentTime;
+      const n = noise(.03), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      f.type = 'bandpass'; f.frequency.value = 2500 + Math.random() * 2500; f.Q.value = 1.2;
+      env(g, t, .001, .22, .03); n.connect(f).connect(g).connect(out); n.start(t); n.stop(t + .04);
+      const o = ctx.createOscillator(), g2 = ctx.createGain();
+      o.type = 'square'; o.frequency.value = [880, 1175, 1320, 1568, 1760, 2093][Math.random() * 6 | 0];
+      env(g2, t, .002, .035, .05); o.connect(g2).connect(out); o.start(t); o.stop(t + .06);
+    },
+    line(){ // fin de ligne : double bip descendant
+      if (!on) return; const t = ctx.currentTime;
+      [[1046, 0], [784, .07]].forEach(([fr, d]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = fr; env(g, t + d, .004, .08, .09);
+        o.connect(g).connect(out); o.start(t + d); o.stop(t + d + .1);
+      });
+    },
+    whoosh(){ // sortie : souffle numérique qui monte
+      if (!on) return; const t = ctx.currentTime;
+      const n = noise(1.1), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      f.type = 'bandpass'; f.Q.value = 3; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(5000, t + 1);
+      env(g, t, .25, .18, 1.1); n.connect(f).connect(g).connect(out); n.start(t); n.stop(t + 1.1);
+      if (hum){ hum._g.gain.cancelScheduledValues(t); hum._g.gain.setValueAtTime(hum._g.gain.value, t); hum._g.gain.linearRampToValueAtTime(0, t + 1.2); hum.stop(t + 1.3); hum = null; }
+    }
+  };
+})();
+
 /* ---------- Intro sur écran noir ---------- */
 const intro = $('intro');
 let introDone = false;
@@ -449,7 +505,7 @@ function endIntro(){
   if (introDone) return; introDone = true;
   try { sessionStorage.setItem('intro', '1'); } catch {}
   document.body.classList.remove('intro');
-  intro.classList.add('out'); burst = 45;
+  intro.classList.add('out'); burst = 45; sfx.whoosh();
   setTimeout(() => intro.remove(), 1300);
   scramble($('h1'), brand); typeLine();
 }
@@ -458,7 +514,13 @@ if (reduce || seen || !document.getElementById('intro')) { intro.remove(); intro
 else {
   document.body.classList.add('intro');
   $('skip').textContent = t('skip');
-  intro.addEventListener('click', endIntro);
+  // Le navigateur ne joue un son qu'après un geste : on essaie, sinon bouton « Activer le son ».
+  const snd = $('snd'); snd.textContent = '🔊 ' + t('sound');
+  const soundOn = () => sfx.start().then((ok) => { snd.hidden = ok; return ok; });
+  soundOn();
+  snd.addEventListener('click', (e) => { e.stopPropagation(); soundOn(); });
+  $('skip').addEventListener('click', (e) => { e.stopPropagation(); endIntro(); });
+  intro.addEventListener('click', () => { if (!sfx.on) soundOn(); else endIntro(); });
   addEventListener('keydown', function k(){ removeEventListener('keydown', k); endIntro(); });
   clearInterval(typeT); $('type').textContent = '';
   const box = $('lines'), L = t('intro');
@@ -468,7 +530,8 @@ else {
     for (const line of L) {
       if (introDone) return;
       const p = document.createElement('p'); p.className = 'cur'; box.appendChild(p);
-      for (let i = 1; i <= line.length && !introDone; i++) { p.textContent = line.slice(0, i); await wait(45 + Math.random()*55); }
+      for (let i = 1; i <= line.length && !introDone; i++) { p.textContent = line.slice(0, i); if (line[i-1] !== ' ') sfx.key(); await wait(45 + Math.random()*55); }
+      sfx.line();
       await wait(line === L[L.length-1] ? 1100 : 750);
       p.className = '';
     }

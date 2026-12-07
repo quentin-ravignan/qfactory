@@ -47,6 +47,9 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 #intro.out{opacity:0;pointer-events:none}
 #intro p{margin:0;min-height:1.7em;text-shadow:0 0 12px rgba(47,123,255,.8)}
 #intro p.cur::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:3px;vertical-align:-.15em;background:#7fb2ff;animation:blink 1s steps(1) infinite}
+#snd{position:fixed;left:20px;bottom:20px;min-height:44px;padding:0 16px;border:1px solid rgba(127,178,255,.5);border-radius:8px;background:rgba(47,123,255,.12);color:#7fb2ff;font:500 13px var(--mono);cursor:pointer;animation:sndp 1.6s ease-in-out infinite}
+@keyframes sndp{50%{box-shadow:0 0 18px rgba(47,123,255,.6)}}
+#snd[hidden]{display:none}
 #skip{position:fixed;right:20px;bottom:20px;min-height:44px;padding:0 16px;border:1px solid rgba(127,178,255,.3);border-radius:8px;background:none;color:#5d7cad;font:500 13px var(--mono);cursor:pointer}
 body.intro{overflow:hidden}
 body.intro .page,body.intro .nav,body.intro footer{opacity:0}
