@@ -233,3 +233,5 @@ body.warp{overflow:hidden}
 .stk img,.stk svg{width:34px;height:34px}
 .stk .mono{font:800 20px var(--mono);line-height:34px;height:34px}
 @media(max-width:420px){.links a{padding:10px 5px;font-size:13px}}
+footer a.team{color:var(--mute)}
+footer a.team:hover{color:var(--glow)}
