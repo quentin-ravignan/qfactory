@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technologies Â· Q Factory</title>
+<meta name="description" content="Sites web, applications, IA, cloud, outils internes et emails, conÃ§us et livrÃ©s sur mesure, au mois.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="" data-page="tech">
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<nav class="nav" id="nav">
+  <div class="links">
+      <a href="index.html" data-p="accueil" data-i18n="navHome"></a>
+      <a href="projets.html" data-p="projets" data-i18n="navProj"></a>
+      <a href="tech.html" data-p="tech" data-i18n="navTech"></a>
+      <a href="contact.html" data-p="contact" data-i18n="navContact"></a>
+  </div>
+  <div class="right">
+    <div class="sel"><select id="brandSel" data-i18n-aria="nameLabel"></select></div>
+    <div class="lang" role="group" aria-label="Langue / Language / Idioma">
+      <button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button>
+    </div>
+  </div>
+</nav>
+
+<main class="page" id="p-tech">
+  <section class="band top"><div class="wrap">
+    <p class="prompt" data-i18n="techPrompt"></p>
+    <h2 class="glow" data-scr style="margin-top:10px" data-i18n="techTitle"></h2>
+    <p class="lede" style="margin-top:16px" data-i18n="techLede"></p>
+    <div class="why" id="why"></div>
+    <div id="stack"></div>
+    <p class="priv" style="margin-top:28px" data-i18n="techNote"></p>
+  </div></section>
+</main>
+
+<footer>
+  <span data-i18n="foot1"></span>
+  <span data-i18n="foot2"></span>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

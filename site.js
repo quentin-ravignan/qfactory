@@ -23,7 +23,11 @@ const DISCOUNT = (n) => n >= 50 ? .15 : n >= 20 ? .10 : 0;
 
 /* ---------- Textes FR / EN ({b} = nom de l'entreprise) ---------- */
 const T = {
-fr:{navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Système en ligne.','Votre informatique pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
+fr:{navTech:'Technos',techPrompt:'cat ./stack',techTitle:'Technologies',
+ techLede:"Nous travaillons en vibe coding : nous décrivons à une IA de code ce que vous voulez, puis nous relisons, testons et mettons en ligne. Ce qui prenait des mois se fait en quelques jours. Et nous ne réinventons rien : nous assemblons les services que vous utilisez déjà.",
+ why:[['Vibe coding','Claude écrit le code avec nous. Nous gardons la main sur l\'architecture, la sécurité et la qualité.'],['Rien à réinventer','Emails, paiements, cartes, messagerie, stockage : tout existe déjà. Nous branchons les meilleurs services entre eux.'],['Des connecteurs partout','API et connecteurs MCP relient vos outils entre eux et à l\'IA : un assistant qui lit vos emails, remplit vos tableurs, répond sur WhatsApp.'],['Vos comptes, votre nom','Les outils sont créés sur vos comptes. Si vous partez, tout reste chez vous.']],
+ stackCats:['IA','Google, Microsoft, Apple et bureautique','Messagerie et réseaux','Cloud et données','Paiement et commerce','Automatisation et connecteurs','Sites et design'],
+ techNote:'Les marques et logos cités appartiennent à leurs propriétaires. Nous les utilisons pour nos clients ; nous ne sommes affiliés à aucun d\'entre eux.',navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Système en ligne.','Votre informatique pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
  st1:'projets en production',st2:'langues livrées',st3:'pays',st3v:'France · Sénégal · Philippines',st4:'premier écran',st4v:'en quelques jours',
  type:'{b} conçoit, code et fait tourner vos sites, apps, IA, cloud et emails. Un abonnement mensuel, un seul interlocuteur.',
  choicePrompt:"un choix s'impose",choiceTitle:'Vous restez chez votre fournisseur actuel, ou vous passez chez {B}&nbsp;?',
@@ -55,7 +59,11 @@ fr:{navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Syst
  redMsg:(m) => "Bonjour,\nJ'ai pris la pilule rouge, mais je veux bien être recontacté plus tard.\nMon email : " + m,
  hello:'Bonjour,',interest:'Je suis intéressé·e par : ',bye:'À bientôt !',
  waOpen:"WhatsApp s'ouvre avec votre message. Sinon, copiez-le :",copied:'Copié.',selectCopy:'Sélectionnez le texte pour le copier.',mockAria:"Aperçu redessiné de l'application Foxerie",shotAlt:"Capture d'écran de "},
-en:{navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System online.','Your IT could be simpler.','Another choice exists.','Come in.'],skip:'Skip',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
+en:{navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technologies',
+ techLede:'We work with vibe coding: we describe what you want to an AI coding assistant, then review, test and ship. What used to take months takes days. And we reinvent nothing: we put together the services you already use.',
+ why:[['Vibe coding','Claude writes the code with us. We stay in charge of architecture, security and quality.'],['Nothing to reinvent','Email, payments, maps, messaging, storage: it all exists. We wire the best services together.'],['Connectors everywhere','APIs and MCP connectors link your tools to each other and to AI: an assistant that reads your email, fills your spreadsheets, answers on WhatsApp.'],['Your accounts, your name','Tools are built on your own accounts. If you leave, everything stays with you.']],
+ stackCats:['AI','Google, Microsoft, Apple and office','Messaging and social','Cloud and data','Payments and commerce','Automation and connectors','Websites and design'],
+ techNote:'Brands and logos belong to their owners. We use them for our clients; we are not affiliated with any of them.',navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System online.','Your IT could be simpler.','Another choice exists.','Come in.'],skip:'Skip',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
  st1:'projects in production',st2:'languages shipped',st3:'countries',st3v:'France · Senegal · Philippines',st4:'first screen',st4v:'within days',
  type:'{b} designs, builds and runs your websites, apps, AI, cloud and email. One monthly subscription, one point of contact.',
  choicePrompt:'time to choose',choiceTitle:'Do you stay with your current provider, or switch to {B}?',
@@ -87,7 +95,11 @@ en:{navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System onl
  redMsg:(m) => 'Hello,\nI took the red pill, but I am happy to be contacted later.\nMy email: ' + m,
  hello:'Hello,',interest:'I am interested in: ',bye:'Talk soon!',
  waOpen:'WhatsApp opens with your message. Otherwise, copy it:',copied:'Copied.',selectCopy:'Select the text to copy it.',mockAria:'Redrawn preview of the Foxerie app',shotAlt:'Screenshot of '},
-pt:{navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Sistema online.','Sua TI poderia ser mais simples.','Existe outra escolha.','Entre.'],skip:'Pular',nameLabel:'nome da empresa',ctaPill:'Escolha sua pílula',ctaProj:'Ver os projetos',
+pt:{navTech:'Tecnologia',techPrompt:'cat ./stack',techTitle:'Tecnologias',
+ techLede:'Trabalhamos com vibe coding: descrevemos para uma IA de código o que você quer, depois revisamos, testamos e colocamos no ar. O que levava meses leva dias. E não reinventamos nada: juntamos os serviços que você já usa.',
+ why:[['Vibe coding','O Claude escreve o código com a gente. Nós cuidamos da arquitetura, da segurança e da qualidade.'],['Nada a reinventar','E-mail, pagamentos, mapas, mensagens, armazenamento: tudo já existe. Nós conectamos os melhores serviços.'],['Conectores em todo lugar','APIs e conectores MCP ligam suas ferramentas entre si e à IA: um assistente que lê seus e-mails, preenche suas planilhas, responde no WhatsApp.'],['Suas contas, seu nome','As ferramentas ficam nas suas contas. Se você sair, tudo continua com você.']],
+ stackCats:['IA','Google, Microsoft, Apple e escritório','Mensagens e redes','Nuvem e dados','Pagamento e comércio','Automação e conectores','Sites e design'],
+ techNote:'As marcas e logos citados pertencem aos seus donos. Nós os usamos para nossos clientes; não somos afiliados a nenhum deles.',navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Sistema online.','Sua TI poderia ser mais simples.','Existe outra escolha.','Entre.'],skip:'Pular',nameLabel:'nome da empresa',ctaPill:'Escolha sua pílula',ctaProj:'Ver os projetos',
  st1:'projetos em produção',st2:'idiomas entregues',st3:'países',st3v:'França · Senegal · Filipinas',st4:'primeira tela',st4v:'em poucos dias',
  type:'{b} projeta, desenvolve e mantém seus sites, apps, IA, nuvem e e-mails. Uma assinatura mensal, um único contato.',
  choicePrompt:'hora de escolher',choiceTitle:'Você fica com seu fornecedor atual ou vem para a {B}?',
@@ -192,6 +204,26 @@ const P = [
    pt:{"kind":"Jogo de luta em 3D","for":"A Surf & Beer Association: um jogo para a turma, suas festas e suas piadas.","desc":"Um jogo feito para um grupo de amigos, jogável no navegador sem instalar nada, sozinho, a dois na mesma tela ou online.","feat":["Lutas em 3D no navegador, com os membros do clube como personagens","Solo contra o computador, dois jogadores na mesma tela ou online","Uma fase de surf, depois briga no bar","Golpes especiais, vozes, loja de pranchas e vários spots"]}}
 ];
 
+
+/* Technologies : [nom, logo simpleicons (ou '' = monogramme, 'ms' = carrés Microsoft), lien, couleur du monogramme] */
+const STACK = [
+  [['Claude','claude','https://claude.ai'],['Anthropic','anthropic','https://www.anthropic.com'],['Gemini','googlegemini','https://gemini.google.com'],['Mistral AI','mistralai','https://mistral.ai'],['OpenAI','','https://openai.com','#10a37f'],['MCP','modelcontextprotocol','https://modelcontextprotocol.io']],
+  [['Google','google','https://www.google.com'],['Gmail','gmail','https://mail.google.com'],['Google Drive','googledrive','https://drive.google.com'],['Google Sheets','googlesheets','https://sheets.google.com'],['Google Agenda','googlecalendar','https://calendar.google.com'],['Google Meet','googlemeet','https://meet.google.com'],['Microsoft 365','ms','https://www.microsoft.com/microsoft-365'],['Apple','apple','https://www.apple.com'],['Meta','meta','https://about.meta.com'],['Amazon','','https://www.amazon.fr','#ff9900'],['Notion','notion','https://www.notion.so']],
+  [['WhatsApp','whatsapp','https://business.whatsapp.com'],['Telegram','telegram','https://telegram.org'],['Instagram','instagram','https://www.instagram.com'],['Facebook','facebook','https://www.facebook.com'],['LinkedIn','','https://www.linkedin.com','#0a66c2','in'],['Zoom','zoom','https://zoom.us'],['Brevo','brevo','https://www.brevo.com'],['Mailchimp','mailchimp','https://mailchimp.com'],['OVHcloud','ovh','https://www.ovhcloud.com']],
+  [['Google Cloud','googlecloud','https://cloud.google.com'],['AWS','','https://aws.amazon.com','#ff9900'],['Microsoft Azure','ms','https://azure.microsoft.com'],['Cloudflare','cloudflare','https://www.cloudflare.com'],['Vercel','vercel','https://vercel.com'],['GitHub','github','https://github.com'],['Supabase','supabase','https://supabase.com'],['Firebase','firebase','https://firebase.google.com'],['PostgreSQL','postgresql','https://www.postgresql.org'],['Docker','docker','https://www.docker.com']],
+  [['Stripe','stripe','https://stripe.com'],['PayPal','paypal','https://www.paypal.com'],['SumUp','sumup','https://www.sumup.com'],['Wave','','https://www.wave.com','#1dc4ff'],['Shopify','shopify','https://www.shopify.com']],
+  [['Zapier','zapier','https://zapier.com'],['Make','make','https://www.make.com'],['n8n','n8n','https://n8n.io'],['Airtable','airtable','https://www.airtable.com'],['HubSpot','hubspot','https://www.hubspot.com'],['Calendly','calendly','https://calendly.com']],
+  [['WordPress','wordpress','https://wordpress.com'],['Wix','wix','https://www.wix.com'],['Figma','figma','https://www.figma.com'],['Google Maps','googlemaps','https://maps.google.com'],['OpenStreetMap','openstreetmap','https://www.openstreetmap.org']]
+];
+const MS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>';
+function renderStack(){
+  $('why').innerHTML = t('why').map(([h,x]) => '<article><h3>' + esc(h) + '</h3><p>' + esc(x) + '</p></article>').join('');
+  $('stack').innerHTML = STACK.map((g,i) => '<h3 class="stk-h">' + esc(t('stackCats')[i]) + '</h3><div class="stk">' + g.map(([n,slug,u,c,m]) =>
+    '<a href="' + u + '" target="_blank" rel="noopener">' +
+    (slug === 'ms' ? MS : slug ? '<img loading="lazy" src="https://cdn.simpleicons.org/' + slug + '" alt="" width="34" height="34">' : '<b class="mono" style="color:' + c + '">' + esc(m || n.toLowerCase()) + '</b>') +
+    '<span>' + esc(n) + '</span></a>').join('') + '</div>').join('');
+}
+
 const $ = (id) => document.getElementById(id) || document.createElement('div');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -268,7 +300,7 @@ function applyText(){
   $('needs').innerHTML = NEEDS.map(n => '<label><input type="checkbox" value="' + n.id + '"' + (init.has(n.id) ? ' checked' : '') + '><span><b>' + esc(n[lang][0]) + '</b><small>' + esc(n[lang][1]) + '</small></span></label>').join('');
   const pk = new Set([...document.querySelectorAll('#pick input:checked')].map(i => i.dataset.k));
   $('pick').innerHTML = SERVICES.map(([k,d]) => '<label><input type="checkbox" data-k="' + k + '" value="' + esc(d[lang][0]) + '"' + (pk.has(k) ? ' checked' : '') + '>' + esc(d[lang][0]) + '</label>').join('');
-  renderList(); renderTiles(); typeLine(); if (typeof setTitle === 'function') setTitle();
+  renderList(); renderTiles(); if (document.getElementById('stack')) renderStack(); typeLine(); if (typeof setTitle === 'function') setTitle();
   if (!$('blue').hidden) renderQuote();
 }
 
@@ -385,7 +417,7 @@ $('copy').addEventListener('click', () => copy(compose(), $('out')));
 /* ---------- Pages et transition Matrix ---------- */
 const nav = $('nav');
 const page = document.body.dataset.page || 'accueil';
-function setTitle(){ document.title = page === 'projets' ? t('navProj') + ' · ' + brand : page === 'contact' ? t('navContact') + ' · ' + brand : brand; }
+function setTitle(){ document.title = page === 'tech' ? t('techTitle') + ' · ' + brand : page === 'projets' ? t('navProj') + ' · ' + brand : page === 'contact' ? t('navContact') + ' · ' + brand : brand; }
 document.querySelectorAll('.links a').forEach(a => { if (a.dataset.p === page) a.setAttribute('aria-current','page'); });
 function onScroll(){ nav.classList.toggle('solid', scrollY > 40 || page !== 'accueil'); }
 addEventListener('scroll', onScroll, {passive:true});

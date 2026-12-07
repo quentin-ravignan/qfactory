@@ -219,3 +219,17 @@ body.warp{overflow:hidden}
 .plinks{display:flex;flex-wrap:wrap;gap:8px}
 .offices{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--mono);display:flex;flex-wrap:wrap;gap:6px 12px}
 .offices b{color:var(--glow);font-weight:600}
+
+/* Page Technologies */
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:36px}
+.why article{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:20px;backdrop-filter:blur(4px)}
+.why h3{font:600 17px var(--mono);color:#fff;margin:0 0 8px}
+.why p{color:#bcd2f5;margin:0;line-height:1.55}
+.stk-h{font:600 15px var(--mono);color:var(--glow);margin:40px 0 12px}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.stk a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:104px;padding:14px 8px;border-radius:10px;background:#eef4ff;color:#0b1a33;text-decoration:none;text-align:center;font:500 13px Inter,sans-serif;transition:transform .15s,box-shadow .15s}
+.stk a:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--blue),0 8px 30px -10px var(--blue)}
+.stk a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.stk img,.stk svg{width:34px;height:34px}
+.stk .mono{font:800 20px var(--mono);line-height:34px;height:34px}
+@media(max-width:420px){.links a{padding:10px 5px;font-size:13px}}
