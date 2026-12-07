@@ -16,7 +16,7 @@
    5. Coller l'ID client dans googleClientId ci-dessous. */
 (function () {
 const CONFIG = {
-  googleClientId: '',
+  googleClientId: '477347288062-9mknbcohnjdjk9ptfkv0ltr9thprvfsh.apps.googleusercontent.com',
   /* ID du Google Sheet partagé (dans son adresse). Vide = chaque compte crée le sien. */
   sheetId: '',
   sheetName: 'Q Factory — Prospection',
