@@ -50,9 +50,11 @@ function signIn(){
   return new Promise(async (resolve, reject) => {
     try {
       await loadGIS();
+      let got = false;
       const client = google.accounts.oauth2.initTokenClient({
         client_id: CONFIG.googleClientId, scope: SCOPES, prompt: '',
         callback: async (r) => {
+          got = true;
           if (r.error) return reject(new Error(r.error_description || r.error));
           try {
             const info = await (await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {headers:{Authorization:'Bearer ' + r.access_token}})).json();
@@ -63,7 +65,10 @@ function signIn(){
             localStorage.setItem(KEY, JSON.stringify(s)); resolve(s);
           } catch (e) { reject(e); }
         },
-        error_callback: (e) => reject(new Error(e.type === 'popup_closed' ? 'Fenêtre Google fermée.' : 'Fenêtre Google bloquée par le navigateur.'))
+        // Chrome can report the popup as closed just before the token arrives: give the callback a few seconds.
+        error_callback: (e) => e.type === 'popup_closed'
+          ? setTimeout(() => { if (!got) reject(new Error('Fenêtre Google fermée avant la fin. Réessayez.')); }, 8000)
+          : reject(new Error('Fenêtre Google bloquée par le navigateur. Autorisez les fenêtres pop-up pour ce site.'))
       });
       client.requestAccessToken();
     } catch (e) { reject(e); }
