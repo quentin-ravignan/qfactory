@@ -23,7 +23,6 @@ const CONFIG = {
   /* SHA-256 des adresses autorisées, en minuscules (les adresses ne sont pas publiées).
      Pour ajouter quelqu'un : printf '%s' 'nom@exemple.com' | sha256sum */
   allowedHashes: [
-    '26ac46e01744e1b6a6fab6911bdde6528d22635a28805a378884e604a627e38a',
     '411f1e5a99a47ca0ca236dcd39dcb8f576d0922ca54426afc31dac6ca5e1f683'
   ]
 };
