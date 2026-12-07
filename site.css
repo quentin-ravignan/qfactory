@@ -143,8 +143,8 @@ td small{display:block;color:var(--mute);font-size:13px}
 .proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(40px,6vw,72px) clamp(16px,3vw,40px);margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);backdrop-filter:blur(4px)}
 .proj:nth-child(even) .vis{order:2}
 .shot{position:relative;border-radius:10px;overflow:hidden;border:1px solid rgba(47,123,255,.4);box-shadow:0 0 60px -20px var(--blue)}
-.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;filter:saturate(.85)}
-.shot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(2,10,28,.18) 0 1px,transparent 1px 3px),linear-gradient(180deg,transparent 60%,rgba(47,123,255,.18));pointer-events:none;transition:opacity .3s}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(47,123,255,.12));pointer-events:none;transition:opacity .3s}
 .proj:hover .shot::after{opacity:.3}
 .shot.phone{max-width:290px;margin:auto;border-radius:28px;padding:10px;background:#071a3d}
 .shot.phone img{aspect-ratio:9/16;object-position:center top;border-radius:20px}

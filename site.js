@@ -10,8 +10,8 @@ const CONTACT = {
 const email = () => 'contact@' + (DOMAINS[brand] || 'qfactory.com');
 /* Grille de prix (€ HT par mois) : base = forfait, perUser = par personne. À ajuster. */
 const NEEDS = [
-  {id:'mail',  base:0,  perUser:6, fr:['Emails pro et agenda','Adresses à votre nom de domaine, agendas partagés'], en:['Business email and calendar','Addresses on your own domain, shared calendars'],pt:['E-mail profissional e agenda','Endereços no seu próprio domínio, agendas compartilhadas']},
-  {id:'site',  base:59, perUser:0, fr:['Site web','Vitrine ou boutique, hébergé et mis à jour'], en:['Website','Showcase or shop, hosted and kept up to date'],pt:['Site','Institucional ou loja, hospedado e sempre atualizado']},
+  {id:'mail',  base:0,  perUser:6, fr:['Emails','Adresses à votre nom de domaine, agendas partagés'], en:['Emails','Addresses on your own domain, shared calendars'],pt:['E-mails','Endereços no seu próprio domínio, agendas compartilhadas']},
+  {id:'site',  base:59, perUser:0, fr:['Site web / app public','Vitrine, boutique ou app pour vos clients, hébergé et mis à jour'], en:['Public website / app','Showcase, shop or customer app, hosted and kept up to date'],pt:['Site / app público','Institucional, loja ou app para clientes, hospedado e sempre atualizado']},
   {id:'rh',    base:79, perUser:3, fr:['App RH','Congés, notes de frais, arrivées et départs'], en:['HR app','Leave, expenses, onboarding and offboarding'],pt:['App de RH','Férias, despesas, admissões e desligamentos']},
   {id:'fin',   base:99, perUser:2, fr:['App Finance','Factures, dépenses, tableaux de bord'], en:['Finance app','Invoices, spending, dashboards'],pt:['App financeiro','Faturas, despesas, painéis']},
   {id:'crm',   base:69, perUser:4, fr:['CRM et ventes','Clients, devis, relances, caisse'], en:['CRM and sales','Customers, quotes, follow-ups, point of sale'],pt:['CRM e vendas','Clientes, orçamentos, follow-ups, caixa']},
@@ -28,8 +28,8 @@ fr:{navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Syst
  type:'{b} conçoit, code et fait tourner vos sites, apps, IA, cloud et emails. Un abonnement mensuel, un seul interlocuteur.',
  choicePrompt:"un choix s'impose",choiceTitle:'Vous restez chez votre fournisseur actuel, ou vous passez chez {B}&nbsp;?',
  blueT:'Pilule bleue',blueD:'Je passe chez {B}. Montrez-moi ce que cela coûterait.',redT:'Pilule rouge',redD:'Je reste avec mon fournisseur actuel.',
- quizPrompt:'devis express, en 30 secondes',qEmp:'Combien de personnes dans votre équipe&nbsp;?',qEmpAria:'Nombre de personnes',qNeeds:'De quoi avez-vous besoin&nbsp;?',qWhen:'Pour quand&nbsp;?',
- when:['Dès que possible','Dans 1 à 3 mois','Je me renseigne'],
+ quizPrompt:'devis express, en 30 secondes',qEmp:'Combien de personnes dans votre équipe&nbsp;?',qEmpAria:'Nombre de personnes',qNeeds:'De quoi avez-vous besoin&nbsp;?',qCli:'Combien de clients avez-vous&nbsp;?',
+ cli:['Moins de 100','100 à 1 000','1 000 à 10 000','Plus de 10 000'],
  redPrompt:'choix enregistré',redTitle:'Dommage. Vous auriez pu économiser.',redText:"Si vous changez d'avis, laissez votre email : nous reprendrons contact quand vous voudrez, sans engagement.",redLabel:'Votre email',redPh:'vous@entreprise.com',redBtn:'Être recontacté',
  auBadge:'Offert',auTitle:'Audit de cybersécurité gratuit pour votre entreprise',auText:'En une heure, nous passons en revue les points qui exposent le plus les petites structures, et vous recevez une synthèse claire avec les actions prioritaires. Sans engagement.',auBtn:'Demander mon audit gratuit',contactUs:'Contactez-nous',
  auItems:[['Emails','Usurpation, réglages SPF, DKIM et DMARC, hameçonnage'],['Comptes et mots de passe','Double authentification, comptes partagés, anciens accès'],['Sauvegardes','Ce qui est sauvegardé, où, et si la restauration fonctionne'],['Site web et nom de domaine','Certificat, mises à jour, renouvellement du domaine'],['Postes et téléphones','Mises à jour, chiffrement, appareils perdus']],
@@ -47,11 +47,11 @@ fr:{navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Syst
  foot1:'{b} · Paris · Bordeaux · São Paulo · Lisbonne',offices:'Nos bureaux',officesV:'Paris · Bordeaux · São Paulo · Lisbonne',foot2:'Tarifs indicatifs, hors taxes.',
  cats:['Tous','Sites','Applications','Jeux'],catsAria:'Filtrer les projets',forWho:'Pour qui :',online:'Voir en ligne ↗',
  qFor:(n) => 'devis pour ' + n + ' personne' + (n>1?'s':''),qSvc:'Service',qMonth:'Par mois',qFlat:'forfait',qPers:'pers.',
- qDisc:(k) => 'Remise équipe de ' + k + ' personnes et plus',qNote:(w) => 'Tarifs indicatifs hors taxes, à confirmer après un premier échange. Démarrage : ' + w.toLowerCase() + '.',
+ qDisc:(k) => 'Remise équipe de ' + k + ' personnes et plus',qNote:(w) => 'Tarifs indicatifs hors taxes, à confirmer après un premier échange. Clients : ' + w.toLowerCase() + '.',
  qSub:'Votre abonnement {b}',qPer:(p) => 'par mois, hors taxes · soit ' + p + ' par personne',
  qIncl:['Mise en place incluse, sans frais de départ','Migration depuis votre fournisseur actuel','Engagement 12 mois, puis sans engagement','Un interlocuteur unique'],
  qOk:'Valider ce devis',qCopy:'Copier',qEmpty:'Cochez au moins un besoin pour voir votre devis.',
- qMsg:(b,n,L,w,t) => 'Bonjour,\nJe souhaite passer chez ' + b + '.\nÉquipe : ' + n + ' personne' + (n>1?'s':'') + '\nBesoins : ' + L + '\nDémarrage : ' + w + '\nDevis indicatif : ' + t + ' HT / mois.\n\nPouvez-vous me recontacter ?',
+ qMsg:(b,n,L,w,t) => 'Bonjour,\nJe souhaite passer chez ' + b + '.\nÉquipe : ' + n + ' personne' + (n>1?'s':'') + '\nBesoins : ' + L + '\nClients : ' + w + '\nDevis indicatif : ' + t + ' HT / mois.\n\nPouvez-vous me recontacter ?',
  redMsg:(m) => "Bonjour,\nJ'ai pris la pilule rouge, mais je veux bien être recontacté plus tard.\nMon email : " + m,
  hello:'Bonjour,',interest:'Je suis intéressé·e par : ',bye:'À bientôt !',
  waOpen:"WhatsApp s'ouvre avec votre message. Sinon, copiez-le :",copied:'Copié.',selectCopy:'Sélectionnez le texte pour le copier.',mockAria:"Aperçu redessiné de l'application Foxerie",shotAlt:"Capture d'écran de "},
@@ -60,8 +60,8 @@ en:{navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System onl
  type:'{b} designs, builds and runs your websites, apps, AI, cloud and email. One monthly subscription, one point of contact.',
  choicePrompt:'time to choose',choiceTitle:'Do you stay with your current provider, or switch to {B}?',
  blueT:'Blue pill',blueD:'I switch to {B}. Show me what it would cost.',redT:'Red pill',redD:'I stay with my current provider.',
- quizPrompt:'express quote, in 30 seconds',qEmp:'How many people are on your team?',qEmpAria:'Number of people',qNeeds:'What do you need?',qWhen:'When?',
- when:['As soon as possible','In 1 to 3 months','Just looking'],
+ quizPrompt:'express quote, in 30 seconds',qEmp:'How many people are on your team?',qEmpAria:'Number of people',qNeeds:'What do you need?',qCli:'How many customers do you have?',
+ cli:['Under 100','100 to 1,000','1,000 to 10,000','Over 10,000'],
  redPrompt:'choice saved',redTitle:'Too bad. You could have saved money.',redText:'If you change your mind, leave your email: we will get back in touch whenever you like, no strings attached.',redLabel:'Your email',redPh:'you@company.com',redBtn:'Get in touch later',
  auBadge:'Free',auTitle:'Get a free cyber security audit of your company',auText:'In one hour, we review the points that expose small organisations the most, and you get a clear summary with the priority actions. No strings attached.',auBtn:'Get my free audit',contactUs:'Contact us',
  auItems:[['Email','Spoofing, SPF, DKIM and DMARC settings, phishing'],['Accounts and passwords','Two-factor sign-in, shared accounts, old access'],['Backups','What is backed up, where, and whether restore works'],['Website and domain','Certificate, updates, domain renewal'],['Computers and phones','Updates, encryption, lost devices']],
@@ -79,11 +79,11 @@ en:{navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System onl
  foot1:'{b} · Paris · Bordeaux · São Paulo · Lisbon',offices:'Our offices',officesV:'Paris · Bordeaux · São Paulo · Lisbon',foot2:'Indicative prices, excluding VAT.',
  cats:['All','Websites','Apps','Games'],catsAria:'Filter projects',forWho:'Who it is for:',online:'See it live ↗',
  qFor:(n) => 'quote for ' + n + ' ' + (n>1?'people':'person'),qSvc:'Service',qMonth:'Per month',qFlat:'flat fee',qPers:'people',
- qDisc:(k) => 'Team discount, ' + k + ' people or more',qNote:(w) => 'Indicative prices excluding VAT, to be confirmed after a first call. Start: ' + w.toLowerCase() + '.',
+ qDisc:(k) => 'Team discount, ' + k + ' people or more',qNote:(w) => 'Indicative prices excluding VAT, to be confirmed after a first call. Customers: ' + w.toLowerCase() + '.',
  qSub:'Your {b} subscription',qPer:(p) => 'per month, excl. VAT · ' + p + ' per person',
  qIncl:['Setup included, no upfront fee','Migration from your current provider','12-month commitment, then cancel anytime','A single point of contact'],
  qOk:'Accept this quote',qCopy:'Copy',qEmpty:'Tick at least one need to see your quote.',
- qMsg:(b,n,L,w,t) => 'Hello,\nI would like to switch to ' + b + '.\nTeam: ' + n + ' ' + (n>1?'people':'person') + '\nNeeds: ' + L + '\nStart: ' + w + '\nIndicative quote: ' + t + ' excl. VAT / month.\n\nCould you get back to me?',
+ qMsg:(b,n,L,w,t) => 'Hello,\nI would like to switch to ' + b + '.\nTeam: ' + n + ' ' + (n>1?'people':'person') + '\nNeeds: ' + L + '\nCustomers: ' + w + '\nIndicative quote: ' + t + ' excl. VAT / month.\n\nCould you get back to me?',
  redMsg:(m) => 'Hello,\nI took the red pill, but I am happy to be contacted later.\nMy email: ' + m,
  hello:'Hello,',interest:'I am interested in: ',bye:'Talk soon!',
  waOpen:'WhatsApp opens with your message. Otherwise, copy it:',copied:'Copied.',selectCopy:'Select the text to copy it.',mockAria:'Redrawn preview of the Foxerie app',shotAlt:'Screenshot of '},
@@ -92,8 +92,8 @@ pt:{navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Siste
  type:'{b} projeta, desenvolve e mantém seus sites, apps, IA, nuvem e e-mails. Uma assinatura mensal, um único contato.',
  choicePrompt:'hora de escolher',choiceTitle:'Você fica com seu fornecedor atual ou vem para a {B}?',
  blueT:'Pílula azul',blueD:'Eu mudo para a {B}. Mostre quanto custaria.',redT:'Pílula vermelha',redD:'Eu fico com meu fornecedor atual.',
- quizPrompt:'orçamento expresso, em 30 segundos',qEmp:'Quantas pessoas há na sua equipe?',qEmpAria:'Número de pessoas',qNeeds:'Do que você precisa?',qWhen:'Para quando?',
- when:['O quanto antes','Em 1 a 3 meses','Só pesquisando'],
+ quizPrompt:'orçamento expresso, em 30 segundos',qEmp:'Quantas pessoas há na sua equipe?',qEmpAria:'Número de pessoas',qNeeds:'Do que você precisa?',qCli:'Quantos clientes você tem?',
+ cli:['Menos de 100','100 a 1.000','1.000 a 10.000','Mais de 10.000'],
  redPrompt:'escolha registrada',redTitle:'Que pena. Você poderia ter economizado.',redText:'Se mudar de ideia, deixe seu e-mail: entraremos em contato quando você quiser, sem compromisso.',redLabel:'Seu e-mail',redPh:'voce@empresa.com',redBtn:'Quero ser contatado',
  auBadge:'Grátis',auTitle:'Auditoria de cibersegurança gratuita para sua empresa',auText:'Em uma hora, revisamos os pontos que mais expõem as pequenas organizações, e você recebe um resumo claro com as ações prioritárias. Sem compromisso.',auBtn:'Pedir minha auditoria gratuita',contactUs:'Fale conosco',
  auItems:[['E-mails','Falsificação, configurações SPF, DKIM e DMARC, phishing'],['Contas e senhas','Verificação em duas etapas, contas compartilhadas, acessos antigos'],['Backups','O que é salvo, onde, e se a restauração funciona'],['Site e domínio','Certificado, atualizações, renovação do domínio'],['Computadores e celulares','Atualizações, criptografia, aparelhos perdidos']],
@@ -111,11 +111,11 @@ pt:{navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Siste
  foot1:'{b} · Paris · Bordeaux · São Paulo · Lisboa',offices:'Nossos escritórios',officesV:'Paris · Bordeaux · São Paulo · Lisboa',foot2:'Preços indicativos, sem impostos.',
  cats:['Todos','Sites','Aplicativos','Jogos'],catsAria:'Filtrar projetos',forWho:'Para quem:',online:'Ver no ar ↗',
  qFor:(n) => 'orçamento para ' + n + ' pessoa' + (n>1?'s':''),qSvc:'Serviço',qMonth:'Por mês',qFlat:'fixo',qPers:'pess.',
- qDisc:(k) => 'Desconto para equipes de ' + k + ' pessoas ou mais',qNote:(w) => 'Preços indicativos sem impostos, a confirmar após uma primeira conversa. Início: ' + w.toLowerCase() + '.',
+ qDisc:(k) => 'Desconto para equipes de ' + k + ' pessoas ou mais',qNote:(w) => 'Preços indicativos sem impostos, a confirmar após uma primeira conversa. Clientes: ' + w.toLowerCase() + '.',
  qSub:'Sua assinatura {b}',qPer:(p) => 'por mês, sem impostos · ' + p + ' por pessoa',
  qIncl:['Implantação incluída, sem taxa inicial','Migração do seu fornecedor atual','Compromisso de 12 meses, depois sem fidelidade','Um único contato'],
  qOk:'Aceitar este orçamento',qCopy:'Copiar',qEmpty:'Marque pelo menos uma necessidade para ver seu orçamento.',
- qMsg:(b,n,L,w,t) => 'Olá,\nGostaria de mudar para a ' + b + '.\nEquipe: ' + n + ' pessoa' + (n>1?'s':'') + '\nNecessidades: ' + L + '\nInício: ' + w + '\nOrçamento indicativo: ' + t + ' sem impostos / mês.\n\nPodem entrar em contato?',
+ qMsg:(b,n,L,w,t) => 'Olá,\nGostaria de mudar para a ' + b + '.\nEquipe: ' + n + ' pessoa' + (n>1?'s':'') + '\nNecessidades: ' + L + '\nClientes: ' + w + '\nOrçamento indicativo: ' + t + ' sem impostos / mês.\n\nPodem entrar em contato?',
  redMsg:(m) => 'Olá,\nTomei a pílula vermelha, mas aceito ser contatado mais tarde.\nMeu e-mail: ' + m,
  hello:'Olá,',interest:'Tenho interesse em: ',bye:'Até breve!',
  waOpen:'O WhatsApp abre com sua mensagem. Se não abrir, copie:',copied:'Copiado.',selectCopy:'Selecione o texto para copiar.',mockAria:'Prévia redesenhada do app Foxerie',shotAlt:'Captura de tela de '}
@@ -261,8 +261,8 @@ function applyText(){
   $('strip').innerHTML = P.filter(p => p.img && !p.phone).map(p => '<a href="projets.html#pr-' + p.id + '"><div class="shot"><img loading="lazy" src="' + p.img + '" alt=""></div><span>' + esc(p.name) + '</span><small>' + esc(p[lang].kind) + '</small></a>').join('');
   $('auList').innerHTML = t('auItems').map(([b,x]) => '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>' + esc(b) + '</b><span>' + esc(x) + '</span></div></li>').join('');
   $('track').innerHTML = t('track').map(([b,s]) => '<li><b>' + esc(b) + '</b><span>' + esc(s) + '</span></li>').join('');
-  const whenVal = document.querySelector('#when input:checked')?.dataset.i ?? '0';
-  $('when').innerHTML = t('when').map((w,i) => '<label><input type="radio" name="when" value="' + esc(w) + '" data-i="' + i + '"' + (String(i) === whenVal ? ' checked' : '') + '>' + esc(w) + '</label>').join('');
+  const whenVal = document.querySelector('#cli input:checked')?.dataset.i ?? '0';
+  $('cli').innerHTML = t('cli').map((w,i) => '<label><input type="radio" name="cli" value="' + esc(w) + '" data-i="' + i + '"' + (String(i) === whenVal ? ' checked' : '') + '>' + esc(w) + '</label>').join('');
   const checked = new Set([...document.querySelectorAll('#needs input:checked')].map(i => i.value));
   const init = checked.size ? checked : picked;
   $('needs').innerHTML = NEEDS.map(n => '<label><input type="checkbox" value="' + n.id + '"' + (init.has(n.id) ? ' checked' : '') + '><span><b>' + esc(n[lang][0]) + '</b><small>' + esc(n[lang][1]) + '</small></span></label>').join('');
@@ -332,7 +332,7 @@ function renderQuote(){
   const n = headcount();
   const L = NEEDS.filter(x => document.querySelector('#needs input[value="' + x.id + '"]')?.checked).map(x => ({...x, cost: x.base + x.perUser*n}));
   const sub = L.reduce((s,x) => s + x.cost, 0), disc = DISCOUNT(n), tot = sub*(1-disc);
-  const when = document.querySelector('#when input:checked')?.value || t('when')[0];
+  const when = document.querySelector('#cli input:checked')?.value || t('cli')[0];
   store.set('quiz', JSON.stringify({n, needs: L.map(x => x.id)}));
   if (!L.length) { $('quote').innerHTML = '<p class="empty">' + t('qEmpty') + '</p>'; return; }
   const detail = (x) => [x.base ? eur(x.base) + ' ' + t('qFlat') : '', x.perUser ? eur(x.perUser) + ' × ' + n + ' ' + t('qPers') : ''].filter(Boolean).join(' + ');
