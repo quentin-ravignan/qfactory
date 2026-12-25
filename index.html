@@ -5,16 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Q Factory</title>
 <meta name="description" content="Sites web, applications, IA, cloud, outils internes et emails, conçus et livrés sur mesure, au mois.">
+<script src="look.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="pro.css">
 </head>
 <body class="home" data-page="accueil">
-<div id="intro" role="presentation"><div id="lines"></div><button id="snd" type="button" hidden></button><button id="skip" type="button"></button></div>
+<div id="intro" role="presentation"><div id="lines"></div><button id="skip" type="button"></button></div>
 <canvas id="rain" aria-hidden="true"></canvas>
 
 <nav class="nav" id="nav">
+  <a class="logo" href="index.html">Q Factory</a>
   <div class="links">
       <a href="index.html" data-p="accueil" data-i18n="navHome"></a>
       <a href="projets.html" data-p="projets" data-i18n="navProj"></a>
@@ -22,21 +25,23 @@
       <a href="contact.html" data-p="contact" data-i18n="navContact"></a>
   </div>
   <div class="right">
-    <div class="sel"><select id="brandSel" data-i18n-aria="nameLabel"></select></div>
-    <div class="lang" role="group" aria-label="Langue / Language / Idioma">
-      <button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="pt">PT</button>
+    <div class="lang" role="group" aria-label="Language / Langue / Idioma">
+      <button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button><button type="button" data-l="pt">PT</button>
     </div>
+    <div class="look"><select id="look" data-i18n-aria="lookLabel" autocomplete="off"><option value="matrix">Matrix</option><option value="pro">Classic</option></select></div>
   </div>
 </nav>
 
 <main class="page" id="p-accueil">
-  <header class="hero"><div class="wrap" style="width:100%">
+  <header class="hero"><div class="wrap" style="width:100%"><div class="hero-text">
     <h1 class="glow" id="h1">Q Factory</h1>
     <p class="type" id="type"></p>
     <div class="cta">
       <a class="btn main" href="#choix" data-i18n="ctaPill"></a>
       <a class="btn" href="projets.html" data-i18n="ctaProj"></a>
     </div>
+    </div>
+    <div class="hero-work" aria-hidden="true"><img loading="lazy" src="img/surfrider.jpg" width="1440" height="900" alt=""><img loading="lazy" src="img/alab.jpg" width="1440" height="900" alt=""></div>
   </div></header>
 
   <section class="band choice" id="choix"><div class="wrap">
@@ -98,7 +103,7 @@
     <div class="svc" id="svc"></div>
   </div></section>
 
-  <section class="band" style="background:rgba(2,10,28,.35)"><div class="wrap">
+  <section class="band alt"><div class="wrap">
     <div class="head">
       <h2 data-i18n="lastTitle"></h2>
       <a class="btn" href="projets.html" data-i18n="allProj"></a>
