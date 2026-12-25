@@ -28,7 +28,7 @@ fr:{team:'Espace équipe',navTech:'Technos',techPrompt:'cat ./stack',techTitle:'
  why:[['Vibe coding','Claude écrit le code avec nous. Nous gardons la main sur l\'architecture, la sécurité et la qualité.'],['Rien à réinventer','Emails, paiements, cartes, messagerie, stockage : tout existe déjà. Nous branchons les meilleurs services entre eux.'],['Des connecteurs partout','API et connecteurs MCP relient vos outils entre eux et à l\'IA : un assistant qui lit vos emails, remplit vos tableurs, répond sur WhatsApp.'],['Vos comptes, votre nom','Les outils sont créés sur vos comptes. Si vous partez, tout reste chez vous.']],
  stackCats:['IA','Google, Microsoft, Apple et bureautique','Messagerie et réseaux','Cloud et données','Paiement et commerce','Automatisation et connecteurs','Sites et design'],
  techNote:'Les marques et logos cités appartiennent à leurs propriétaires. Nous les utilisons pour nos clients ; nous ne sommes affiliés à aucun d\'entre eux.',navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Système en ligne.','Votre informatique pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',sound:'Activer le son',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
- st1:'projets en production',st2:'langues livrées',st3:'pays',st3v:'France · Sénégal · Philippines',st4:'premier écran',st4v:'en quelques jours',
+ st1:'projets réalisés',st2:'langues livrées',st3:'pays',st3v:'France · Sénégal · Philippines · Portugal',st4:'premier écran',st4v:'en quelques jours',
  type:'{b} conçoit, code et fait tourner vos sites, apps, IA, cloud et emails. Un abonnement mensuel, un seul interlocuteur.',
  choicePrompt:"un choix s'impose",choiceTitle:'Vous restez chez votre fournisseur actuel, ou vous passez chez {B}&nbsp;?',
  blueT:'Pilule bleue',blueD:'Je passe chez {B}. Montrez-moi ce que cela coûterait.',redT:'Pilule rouge',redD:'Je reste avec mon fournisseur actuel.',
@@ -39,7 +39,7 @@ fr:{team:'Espace équipe',navTech:'Technos',techPrompt:'cat ./stack',techTitle:'
  auItems:[['Emails','Usurpation, réglages SPF, DKIM et DMARC, hameçonnage'],['Comptes et mots de passe','Double authentification, comptes partagés, anciens accès'],['Sauvegardes','Ce qui est sauvegardé, où, et si la restauration fonctionne'],['Site web et nom de domaine','Certificat, mises à jour, renouvellement du domaine'],['Postes et téléphones','Mises à jour, chiffrement, appareils perdus']],
  auMsg:(b) => 'Bonjour,\nJe souhaite un audit de cybersécurité gratuit de mon entreprise avec ' + b + '.\nEntreprise :\nNombre de personnes :\n\nMerci !',
  svcTitle:'Ce que nous fabriquons',svcLede:"Un seul interlocuteur pour l'idée, le design, le code et l'hébergement.",lastTitle:'Derniers projets',allProj:'Tous les projets',
- projPrompt:'ls ./projets',projTitle:'Projets',projLede:'Associations, entreprises familiales, cabinets, clubs, apps personnelles et jeux. Tous sont en production et utilisés.',
+ projPrompt:'ls ./projets',projTitle:'Projets',projLede:'Associations, entreprises familiales, cabinets, clubs, énergie solaire, apps personnelles et jeux.',
  whoTitle:'Qui est derrière {B}',
  bio1:"{B}, c'est une petite équipe d'experts du numérique et de développeurs. Nous concevons, codons et faisons tourner des outils utilisés chaque jour, des grandes organisations internationales aux petites structures.",
  bio2:"Notre expérience couvre la transformation numérique, les applications métier et l'IA, le paiement mobile et la fintech, sur plusieurs continents. Nous savons livrer des outils qui fonctionnent sur le terrain, pas seulement en démonstration.",
@@ -58,13 +58,13 @@ fr:{team:'Espace équipe',navTech:'Technos',techPrompt:'cat ./stack',techTitle:'
  qMsg:(b,n,L,w,t) => 'Bonjour,\nJe souhaite passer chez ' + b + '.\nÉquipe : ' + n + ' personne' + (n>1?'s':'') + '\nBesoins : ' + L + '\nClients : ' + w + '\nDevis indicatif : ' + t + ' HT / mois.\n\nPouvez-vous me recontacter ?',
  redMsg:(m) => "Bonjour,\nJ'ai pris la pilule rouge, mais je veux bien être recontacté plus tard.\nMon email : " + m,
  hello:'Bonjour,',interest:'Je suis intéressé·e par : ',bye:'À bientôt !',
- waOpen:"WhatsApp s'ouvre avec votre message. Sinon, copiez-le :",copied:'Copié.',selectCopy:'Sélectionnez le texte pour le copier.',mockAria:"Aperçu redessiné de l'application Foxerie",shotAlt:"Capture d'écran de "},
+ waOpen:"WhatsApp s'ouvre avec votre message. Sinon, copiez-le :",copied:'Copié.',selectCopy:'Sélectionnez le texte pour le copier.',mockAria:"Aperçu redessiné de l'application Foxerie",shotAlt:"Capture d'écran de ",illus:'Illustration',solarAlt:"Illustration d'une centrale solaire"},
 en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technologies',
  techLede:'We work with vibe coding: we describe what you want to an AI coding assistant, then review, test and ship. What used to take months takes days. And we reinvent nothing: we put together the services you already use.',
  why:[['Vibe coding','Claude writes the code with us. We stay in charge of architecture, security and quality.'],['Nothing to reinvent','Email, payments, maps, messaging, storage: it all exists. We wire the best services together.'],['Connectors everywhere','APIs and MCP connectors link your tools to each other and to AI: an assistant that reads your email, fills your spreadsheets, answers on WhatsApp.'],['Your accounts, your name','Tools are built on your own accounts. If you leave, everything stays with you.']],
  stackCats:['AI','Google, Microsoft, Apple and office','Messaging and social','Cloud and data','Payments and commerce','Automation and connectors','Websites and design'],
  techNote:'Brands and logos belong to their owners. We use them for our clients; we are not affiliated with any of them.',navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System online.','Your IT could be simpler.','Another choice exists.','Come in.'],skip:'Skip',sound:'Sound on',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
- st1:'projects in production',st2:'languages shipped',st3:'countries',st3v:'France · Senegal · Philippines',st4:'first screen',st4v:'within days',
+ st1:'projects delivered',st2:'languages shipped',st3:'countries',st3v:'France · Senegal · Philippines · Portugal',st4:'first screen',st4v:'within days',
  type:'{b} designs, builds and runs your websites, apps, AI, cloud and email. One monthly subscription, one point of contact.',
  choicePrompt:'time to choose',choiceTitle:'Do you stay with your current provider, or switch to {B}?',
  blueT:'Blue pill',blueD:'I switch to {B}. Show me what it would cost.',redT:'Red pill',redD:'I stay with my current provider.',
@@ -75,7 +75,7 @@ en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technolo
  auItems:[['Email','Spoofing, SPF, DKIM and DMARC settings, phishing'],['Accounts and passwords','Two-factor sign-in, shared accounts, old access'],['Backups','What is backed up, where, and whether restore works'],['Website and domain','Certificate, updates, domain renewal'],['Computers and phones','Updates, encryption, lost devices']],
  auMsg:(b) => 'Hello,\nI would like a free cyber security audit of my company with ' + b + '.\nCompany:\nNumber of people:\n\nThank you!',
  svcTitle:'What we build',svcLede:'One point of contact for the idea, the design, the code and the hosting.',lastTitle:'Latest projects',allProj:'All projects',
- projPrompt:'ls ./projects',projTitle:'Projects',projLede:'Non-profits, family businesses, consultancies, clubs, personal apps and games. All of them are live and in daily use.',
+ projPrompt:'ls ./projects',projTitle:'Projects',projLede:'Non-profits, family businesses, consultancies, clubs, solar energy, personal apps and games.',
  whoTitle:'Who is behind {B}',
  bio1:'{B} is a small team of digital experts and developers. We design, build and run tools used every day, from large international organisations to small teams.',
  bio2:'Our experience spans digital transformation, business apps and AI, mobile money and fintech, across several continents. We know how to ship tools that work in the field, not just in a demo.',
@@ -94,13 +94,13 @@ en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technolo
  qMsg:(b,n,L,w,t) => 'Hello,\nI would like to switch to ' + b + '.\nTeam: ' + n + ' ' + (n>1?'people':'person') + '\nNeeds: ' + L + '\nCustomers: ' + w + '\nIndicative quote: ' + t + ' excl. VAT / month.\n\nCould you get back to me?',
  redMsg:(m) => 'Hello,\nI took the red pill, but I am happy to be contacted later.\nMy email: ' + m,
  hello:'Hello,',interest:'I am interested in: ',bye:'Talk soon!',
- waOpen:'WhatsApp opens with your message. Otherwise, copy it:',copied:'Copied.',selectCopy:'Select the text to copy it.',mockAria:'Redrawn preview of the Foxerie app',shotAlt:'Screenshot of '},
+ waOpen:'WhatsApp opens with your message. Otherwise, copy it:',copied:'Copied.',selectCopy:'Select the text to copy it.',mockAria:'Redrawn preview of the Foxerie app',shotAlt:'Screenshot of ',illus:'Illustration',solarAlt:'Illustration of a solar power plant'},
 pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTitle:'Tecnologias',
  techLede:'Trabalhamos com vibe coding: descrevemos para uma IA de código o que você quer, depois revisamos, testamos e colocamos no ar. O que levava meses leva dias. E não reinventamos nada: juntamos os serviços que você já usa.',
  why:[['Vibe coding','O Claude escreve o código com a gente. Nós cuidamos da arquitetura, da segurança e da qualidade.'],['Nada a reinventar','E-mail, pagamentos, mapas, mensagens, armazenamento: tudo já existe. Nós conectamos os melhores serviços.'],['Conectores em todo lugar','APIs e conectores MCP ligam suas ferramentas entre si e à IA: um assistente que lê seus e-mails, preenche suas planilhas, responde no WhatsApp.'],['Suas contas, seu nome','As ferramentas ficam nas suas contas. Se você sair, tudo continua com você.']],
  stackCats:['IA','Google, Microsoft, Apple e escritório','Mensagens e redes','Nuvem e dados','Pagamento e comércio','Automação e conectores','Sites e design'],
  techNote:'As marcas e logos citados pertencem aos seus donos. Nós os usamos para nossos clientes; não somos afiliados a nenhum deles.',navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Sistema online.','Sua TI poderia ser mais simples.','Existe outra escolha.','Entre.'],skip:'Pular',sound:'Ativar o som',nameLabel:'nome da empresa',ctaPill:'Escolha sua pílula',ctaProj:'Ver os projetos',
- st1:'projetos em produção',st2:'idiomas entregues',st3:'países',st3v:'França · Senegal · Filipinas',st4:'primeira tela',st4v:'em poucos dias',
+ st1:'projetos realizados',st2:'idiomas entregues',st3:'países',st3v:'França · Senegal · Filipinas · Portugal',st4:'primeira tela',st4v:'em poucos dias',
  type:'{b} projeta, desenvolve e mantém seus sites, apps, IA, nuvem e e-mails. Uma assinatura mensal, um único contato.',
  choicePrompt:'hora de escolher',choiceTitle:'Você fica com seu fornecedor atual ou vem para a {B}?',
  blueT:'Pílula azul',blueD:'Eu mudo para a {B}. Mostre quanto custaria.',redT:'Pílula vermelha',redD:'Eu fico com meu fornecedor atual.',
@@ -111,7 +111,7 @@ pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTit
  auItems:[['E-mails','Falsificação, configurações SPF, DKIM e DMARC, phishing'],['Contas e senhas','Verificação em duas etapas, contas compartilhadas, acessos antigos'],['Backups','O que é salvo, onde, e se a restauração funciona'],['Site e domínio','Certificado, atualizações, renovação do domínio'],['Computadores e celulares','Atualizações, criptografia, aparelhos perdidos']],
  auMsg:(b) => 'Olá,\nGostaria de uma auditoria de cibersegurança gratuita da minha empresa com a ' + b + '.\nEmpresa:\nNúmero de pessoas:\n\nObrigado!',
  svcTitle:'O que fabricamos',svcLede:'Um único contato para a ideia, o design, o código e a hospedagem.',lastTitle:'Últimos projetos',allProj:'Todos os projetos',
- projPrompt:'ls ./projetos',projTitle:'Projetos',projLede:'Associações, empresas familiares, consultorias, clubes, apps pessoais e jogos. Todos estão no ar e em uso.',
+ projPrompt:'ls ./projetos',projTitle:'Projetos',projLede:'Associações, empresas familiares, consultorias, clubes, energia solar, apps pessoais e jogos.',
  whoTitle:'Quem está por trás da {B}',
  bio1:'A {B} é uma pequena equipe de especialistas digitais e desenvolvedores. Projetamos, desenvolvemos e mantemos ferramentas usadas todos os dias, de grandes organizações internacionais a pequenas equipes.',
  bio2:'Nossa experiência abrange transformação digital, aplicativos de negócio e IA, pagamento móvel e fintech, em vários continentes. Sabemos entregar ferramentas que funcionam no campo, não só na demonstração.',
@@ -130,7 +130,24 @@ pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTit
  qMsg:(b,n,L,w,t) => 'Olá,\nGostaria de mudar para a ' + b + '.\nEquipe: ' + n + ' pessoa' + (n>1?'s':'') + '\nNecessidades: ' + L + '\nClientes: ' + w + '\nOrçamento indicativo: ' + t + ' sem impostos / mês.\n\nPodem entrar em contato?',
  redMsg:(m) => 'Olá,\nTomei a pílula vermelha, mas aceito ser contatado mais tarde.\nMeu e-mail: ' + m,
  hello:'Olá,',interest:'Tenho interesse em: ',bye:'Até breve!',
- waOpen:'O WhatsApp abre com sua mensagem. Se não abrir, copie:',copied:'Copiado.',selectCopy:'Selecione o texto para copiar.',mockAria:'Prévia redesenhada do app Foxerie',shotAlt:'Captura de tela de '}
+ waOpen:'O WhatsApp abre com sua mensagem. Se não abrir, copie:',copied:'Copiado.',selectCopy:'Selecione o texto para copiar.',mockAria:'Prévia redesenhada do app Foxerie',shotAlt:'Captura de tela de ',illus:'Ilustração',solarAlt:'Ilustração de uma usina solar'}
+};
+
+/* ---------- Version institutionnelle : textes qui remplacent ceux de T ---------- */
+for (const [l, x] of Object.entries({fr:'Version pro', en:'Pro version', pt:'Versão pro'})) T[l].lookBtn = x;
+const PRO = {
+fr:{lookBtn:'Version Matrix',heroTitle:'Vos outils numériques, conçus et gérés par une seule équipe',ctaPill:'Estimer mon abonnement',choiceTitle:'Estimez votre abonnement mensuel',quizPrompt:'Trois questions, une estimation immédiate',svcTitle:'Nos services',
+ qFor:(n) => 'Estimation pour ' + n + ' personne' + (n>1?'s':''),
+ techLede:"Nous développons avec l'aide de l'IA, puis nous relisons, testons et mettons en ligne chaque livraison. Ce qui prenait des mois se fait en quelques jours. Nous nous appuyons sur les services que vous utilisez déjà.",
+ why:[["Développement assisté par l'IA","L'IA accélère l'écriture du code. Nous gardons la main sur l'architecture, la sécurité et la qualité."],['Des services éprouvés','Emails, paiements, cartes, messagerie, stockage : nous relions entre eux les meilleurs services existants.'],...T.fr.why.slice(2)]},
+en:{lookBtn:'Matrix version',heroTitle:'Your digital tools, built and run by one team',ctaPill:'Estimate my subscription',choiceTitle:'Estimate your monthly subscription',quizPrompt:'Three questions, an immediate estimate',svcTitle:'Our services',
+ qFor:(n) => 'Estimate for ' + n + ' ' + (n>1?'people':'person'),
+ techLede:'We develop with the help of AI, then review, test and ship every release ourselves. What used to take months takes days. We build on the services you already use.',
+ why:[['AI-assisted development','AI speeds up the writing of code. We stay in charge of architecture, security and quality.'],['Proven services','Email, payments, maps, messaging, storage: we connect the best existing services to each other.'],...T.en.why.slice(2)]},
+pt:{lookBtn:'Versão Matrix',heroTitle:'Suas ferramentas digitais, criadas e mantidas por uma única equipe',ctaPill:'Estimar minha assinatura',choiceTitle:'Estime sua assinatura mensal',quizPrompt:'Três perguntas, uma estimativa imediata',svcTitle:'Nossos serviços',
+ qFor:(n) => 'Estimativa para ' + n + ' pessoa' + (n>1?'s':''),
+ techLede:'Desenvolvemos com a ajuda da IA e depois revisamos, testamos e colocamos no ar cada entrega. O que levava meses leva dias. Trabalhamos com os serviços que você já usa.',
+ why:[['Desenvolvimento assistido por IA','A IA acelera a escrita do código. Nós cuidamos da arquitetura, da segurança e da qualidade.'],['Serviços comprovados','E-mail, pagamentos, mapas, mensagens, armazenamento: conectamos entre si os melhores serviços existentes.'],...T.pt.why.slice(2)]}
 };
 
 const ICON = {
@@ -166,6 +183,20 @@ const P = [
      feat:['Point of sale and stock for private sales, on a phone','Numbered invoices sent automatically by email or SMS','Card payments with SumUp, credit notes and refunds','Customer file, B2B prospecting and sales dashboard','Thank-you and review requests sent one week after each sale','Google or email sign-in, role-based access'],
      priv:'Private app: the link opens the sign-in screen.'},
    pt:{"kind":"Aplicativo de caixa e gestão","for":"Uma casa familiar de armagnac: os vendedores nas vendas privadas e os administradores do domínio.","desc":"As vendas privadas eram feitas no papel, com faturas redigitadas à noite. O app cabe no celular: você vende, recebe no cartão, a fatura sai sozinha e o estoque se atualiza para toda a equipe.","feat":["Caixa e estoque das vendas privadas, no celular","Faturas numeradas enviadas automaticamente por e-mail ou SMS","Pagamento com cartão via SumUp, créditos e reembolsos","Cadastro de clientes, prospecção B2B e painel de vendas","Agradecimentos e pedidos de avaliação enviados uma semana após cada venda","Login com Google ou e-mail, permissões por função"],"priv":"App privado: o link abre a tela de login."}},
+  {id:'goodpeople',gal:['img/goodpeople-2.jpg','img/goodpeople-3.jpg','img/goodpeople-4.jpg'],links:[[{fr:'La communauté',en:'The community',pt:'A comunidade'},'https://thegoodpeoplecommunity.com']],name:'The Good People',cat:'app',phone:true,img:'img/goodpeople.jpg',url:'',tags:['EN · PT · FR','Mobile','React'],
+   fr:{desc:"The Good People réunit chaque mois une cinquantaine de personnes à Lisbonne autour d'une cause. L'application prolonge ces soirées : on choisit ce qui nous touche, et elle propose où aider, où acheter autrement et quoi faire dès aujourd'hui.",kind:'Application mobile citoyenne',for:'Une communauté engagée de Lisbonne et tous ceux qui veulent aider sans savoir par où commencer.',
+     feat:['Des actions à faire selon ce que chacun peut donner : du temps, sa voix, un petit geste ou un don','Annuaire lisboète du vrac, des marchés et des épiceries bio, avec la source de chaque adresse',"Des fiches d'une minute : un fait sourcé, trois gestes possibles",'Un soleil qui gagne un rayon à chaque action accomplie','En anglais, portugais et français']},
+   en:{desc:'Every month The Good People brings around fifty people together in Lisbon for one cause. The app keeps those evenings going: you pick what moves you, and it suggests where to help, where to shop better and what to do today.',kind:'Community action mobile app',for:'An engaged community in Lisbon, and anyone who wants to help but does not know where to start.',
+     feat:['Actions matched to what each person can give: time, a voice, a small step or a donation','Lisbon directory of bulk shops, markets and organic groceries, with a source for every address','One-minute guides: one sourced fact, three possible steps','A sun that gains a ray with every action completed','In English, Portuguese and French']},
+   pt:{desc:'Todo mês, The Good People reúne cerca de cinquenta pessoas em Lisboa em torno de uma causa. O app prolonga esses encontros: você escolhe o que o move, e ele sugere onde ajudar, onde comprar melhor e o que fazer hoje.',kind:'App móvel de ação cidadã',for:'Uma comunidade engajada de Lisboa e todos que querem ajudar sem saber por onde começar.',
+     feat:['Ações conforme o que cada um pode dar: tempo, voz, um pequeno gesto ou uma doação','Guia de Lisboa com lojas a granel, mercados e mercearias orgânicas, com a fonte de cada endereço','Fichas de um minuto: um fato com fonte, três passos possíveis','Um sol que ganha um raio a cada ação realizada','Em inglês, português e francês']}},
+  {id:'africaren',name:'Africa REN',cat:'app',img:'',art:'solar',url:'',tags:['AppSheet','Mobile'],
+   fr:{desc:"Africa REN développe et exploite des centrales solaires en Afrique de l'Ouest. Pour l'une d'elles, nous avons créé une application AppSheet qui sert à suivre l'installation et à réaliser les contrôles.",kind:"Application de suivi d'une centrale solaire",for:"Les équipes chargées du suivi et des contrôles d'une centrale solaire en Afrique de l'Ouest.",
+     feat:['Suivi de la centrale solaire','Contrôles saisis directement dans l\'application','Conçue avec AppSheet, utilisable sur téléphone']},
+   en:{desc:'Africa REN develops and operates solar power plants in West Africa. For one of them, we built an AppSheet app used to monitor the site and carry out checks.',kind:'Solar plant monitoring app',for:'The teams in charge of monitoring and checking a solar power plant in West Africa.',
+     feat:['Monitoring of the solar plant','Checks recorded directly in the app','Built with AppSheet, usable on a phone']},
+   pt:{desc:'A Africa REN desenvolve e opera usinas solares na África Ocidental. Para uma delas, criamos um app AppSheet usado para acompanhar a instalação e realizar as verificações.',kind:'App de acompanhamento de usina solar',for:'As equipes responsáveis pelo acompanhamento e pelas verificações de uma usina solar na África Ocidental.',
+     feat:['Acompanhamento da usina solar','Verificações registradas diretamente no app','Feito com AppSheet, utilizável no celular']}},
   {id:'alab',gal:['img/alab-2.jpg','img/alab-3.jpg','img/alab-4.jpg'],name:'Alab Partners',cat:'site',img:'img/alab.jpg',url:'https://quentin-ravignan.github.io/AlabPartners/',tags:['EN · FIL','Google Drive','Excel'],
    fr:{desc:"Un cabinet qui répond à des appels d'offres internationaux a besoin d'être crédible en ligne et organisé en interne. Le site présente l'équipe et les références ; l'espace privé réunit projets, finances et veille au même endroit.",kind:'Site de cabinet + espace privé',for:'Un cabinet de conseil en éducation aux Philippines, ses clients institutionnels et ses bailleurs.',
      feat:['Site vitrine bilingue anglais / filipino avec vidéo plein écran',"Espace privé avec connexion Google : projets, finances, appels d'offres, vivier de talents",'Import du classeur Excel des finances dans un Google Sheet partagé',"Veille quotidienne des appels d'offres éducation en Asie"]},
@@ -232,7 +263,8 @@ const LANGS = ['fr','en','pt'];
 const navL = (navigator.language || 'fr').toLowerCase().slice(0,2);
 let lang = LANGS.includes(store.get('lang')) ? store.get('lang') : (LANGS.includes(navL) ? navL : 'en');
 let brand = NAMES.includes(store.get('brand')) ? store.get('brand') : NAMES[0];
-const t = (k) => T[lang][k];
+let pro = document.documentElement.dataset.look === 'pro';   // posé par look.js
+const t = (k) => (pro && PRO[lang][k]) || T[lang][k];
 const fill = (s) => s.replace(/\{B\}/g, '<span data-brand>' + esc(brand) + '</span>').replace(/\{b\}/g, esc(brand));
 const eur = (n) => new Intl.NumberFormat({fr:'fr-FR',en:'en-IE',pt:'pt-BR'}[lang], {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(n));
 
@@ -258,24 +290,25 @@ function rain(){
 }
 size(); addEventListener('resize', size);
 if (reduce) { for (let k = 0; k < 60; k++) rain(); }
-else { let last = 0; const loop = (ts) => { if (ts - last > 33 && !document.hidden) { rain(); last = ts; } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+else { let last = 0; const loop = (ts) => { if (ts - last > 33 && !document.hidden && !pro) { rain(); last = ts; } requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 
 /* ---------- Effets texte ---------- */
 function scramble(el, text){
-  if (reduce) { el.textContent = text; return; }
-  const chars = 'アカサタナ01<>/#*QFX'; let f = 0; const total = 22;
   clearInterval(el._t);
+  if (reduce || pro) { el.textContent = text; return; }
+  const chars = 'アカサタナ01<>/#*QFX'; let f = 0; const total = 22;
   el._t = setInterval(() => {
     f++;
     el.textContent = text.split('').map((c,i) => c === ' ' ? ' ' : (i < (f/total)*text.length ? c : chars[(Math.random()*chars.length)|0])).join('');
     if (f >= total) { clearInterval(el._t); el.textContent = text; }
   }, 35);
 }
+const heroTitle = () => scramble($('h1'), pro ? t('heroTitle') : brand);
 let typeT;
 function typeLine(){
   const el = $('type'), txt = t('type').replace(/\{b\}/g, brand);
   clearInterval(typeT);
-  if (reduce) { el.textContent = txt; return; }
+  if (reduce || pro) { el.textContent = txt; return; }
   let i = 0; el.textContent = '';
   typeT = setInterval(() => { el.textContent = txt.slice(0, ++i); if (i >= txt.length) clearInterval(typeT); }, 22);
 }
@@ -308,10 +341,10 @@ function applyText(){
 const sel = $('brandSel');
 sel.innerHTML = NAMES.map(n => '<option>' + esc(n) + '</option>').join('');
 sel.value = brand;
-sel.addEventListener('change', () => { burst = 30; brand = sel.value; store.set('brand', brand); applyText(); scramble($('h1'), brand); });
+sel.addEventListener('change', () => { burst = 30; brand = sel.value; store.set('brand', brand); applyText(); heroTitle(); });
 document.querySelector('.lang').addEventListener('click', (e) => {
   const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === lang) return;
-  lang = b.dataset.l; store.set('lang', lang); burst = 20; applyText();
+  lang = b.dataset.l; store.set('lang', lang); burst = 20; applyText(); if (pro) heroTitle();
   document.querySelectorAll('[data-scr]').forEach(el => scramble(el, el.textContent));
 });
 
@@ -319,7 +352,10 @@ document.querySelector('.lang').addEventListener('click', (e) => {
 const CATS = ['tous','site','app','jeu'];
 let cat = 'tous';
 const mock = () => '<div class="mock" role="img" aria-label="' + esc(t('mockAria')) + '"><header>Foxerie</header><div class="cols">' + ({fr:['À faire','À deux','Travaux'],en:['To do','Together','Renovation'],pt:['A fazer','A dois','Obra']}[lang]).map((x,k) => '<div class="col"><b>' + x + '</b><i></i><i class="d"></i><i></i>' + (k===1?'<i></i><i class="d"></i>':'') + '</div>').join('') + '</div></div>';
-const visual = (p) => '<div class="vis"><div class="shot' + (p.phone?' phone':'') + '">' + (p.img ? '<img loading="lazy" src="' + p.img + '" alt="' + esc(t('shotAlt') + p.name) + '">' : mock()) + '</div>' +
+/* Illustration (pas une capture) pour un projet dont nous n'avons pas d'image. */
+const SOLAR = () => { const row = (y, w, h, n) => Array.from({length:n}, (_, i) => { const x = 320 + (i - (n-1)/2) * w * 1.12, s = h * .45; return '<path d="M' + (x - w/2 + s) + ' ' + y + 'h' + w + 'l' + -s + ' ' + h + 'h' + -w + 'z" fill="#1d4f9c" stroke="#cfe0f7" stroke-width="' + h/22 + '"/><path d="M' + (x + s) + ' ' + y + 'l' + -s + ' ' + h + 'M' + (x - w/2 + s/2) + ' ' + (y + h/2) + 'h' + w + '" stroke="#7fa6dc" stroke-width="' + h/40 + '"/>'; }).join('');
+  return '<svg class="art" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(t('solarAlt')) + '"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8fc3e8"/><stop offset="1" stop-color="#fbe3b5"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h640v190H0z"/><circle cx="500" cy="92" r="38" fill="#fff3cf"/><path d="M0 178q90-26 190-10t210-6 240 8v30H0z" fill="#c79a62"/><path d="M0 188h640v212H0z" fill="#d9ab6d"/>' + row(204,62,22,11) + row(242,92,34,8) + row(296,140,54,6) + '</svg>'; };
+const visual = (p) => '<div class="vis"><div class="shot' + (p.phone?' phone':'') + '">' + (p.img ? '<img loading="lazy" src="' + p.img + '" alt="' + esc(t('shotAlt') + p.name) + '">' : p.art ? SOLAR() : mock()) + '</div>' + (p.art ? '<p class="priv" style="margin-top:8px">' + t('illus') + '</p>' : '') +
   (p.gal ? '<div class="thumbs' + (p.phone?' phone':'') + '">' + [p.img, ...p.gal].map((g,i) => '<button type="button" data-g="' + g + '" aria-pressed="' + (i===0) + '" aria-label="' + esc(t('shotAlt') + p.name + ' ' + (i+1)) + '"><img loading="lazy" src="' + g + '" alt=""></button>').join('') + '</div>' : '') + '</div>';
 function renderList(){
   $('chips').innerHTML = CATS.map((k,i) => '<button class="chip" type="button" data-c="' + k + '" aria-pressed="' + (k===cat) + '">' + t('cats')[i] + '</button>').join('');
@@ -353,6 +389,13 @@ function choose(which){
 }
 $('pillBlue').addEventListener('click', () => choose('blue'));
 $('pillRed').addEventListener('click', () => choose('red'));
+
+/* La version institutionnelle montre le devis directement ; la version Matrix garde le choix des pilules. */
+function syncPanels(){
+  blue.hidden = !pro && $('pillBlue').getAttribute('aria-pressed') !== 'true';
+  red.hidden = pro || $('pillRed').getAttribute('aria-pressed') !== 'true';
+}
+syncPanels();
 
 /* ---------- Questionnaire et devis ---------- */
 const saved = (() => { try { return JSON.parse(store.get('quiz') || '{}'); } catch { return {}; } })();
@@ -429,14 +472,23 @@ document.addEventListener('click', (e) => {
   if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
   if (u.pathname === location.pathname && !u.hash) { e.preventDefault(); return; }
   e.preventDefault();
-  if (reduce) { location.href = u.href; return; }
+  if (reduce || pro) { location.href = u.href; return; }
   try { sessionStorage.setItem('warp', '1'); } catch {}
   fillRain(); burst = 40; document.body.classList.add('warp');
   setTimeout(() => { location.href = u.href; }, 1000);
 });
 addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('warp'); });
 let arrived = false; try { arrived = sessionStorage.getItem('warp') === '1'; sessionStorage.removeItem('warp'); } catch {}
-if (arrived && !reduce) { fillRain(); burst = 25; document.body.classList.add('warp'); setTimeout(() => document.body.classList.remove('warp'), 250); }
+if (arrived && !reduce && !pro) { fillRain(); burst = 25; document.body.classList.add('warp'); setTimeout(() => document.body.classList.remove('warp'), 250); }
+$('look').addEventListener('click', () => {
+  pro = !pro;
+  document.documentElement.dataset.look = pro ? 'pro' : 'matrix'; store.set('look', pro ? 'pro' : 'matrix');
+  // Un ?look= resté dans l'adresse annulerait ce choix au prochain chargement.
+  const u = new URL(location.href); if (u.searchParams.has('look')) { u.searchParams.delete('look'); history.replaceState(null, '', u); }
+  if (!pro) { fillRain(); burst = 30; }
+  syncPanels(); applyText(); heroTitle();
+  document.querySelectorAll('[data-scr]').forEach(el => scramble(el, el.textContent));
+});
 applyText();
 setTitle(); onScroll();
 document.querySelectorAll('[data-scr]').forEach(el => scramble(el, el.textContent));
@@ -494,10 +546,10 @@ function endIntro(){
   document.body.classList.remove('intro');
   intro.classList.add('out'); burst = 45; sfx.whoosh();
   setTimeout(() => intro.remove(), 1300);
-  scramble($('h1'), brand); typeLine();
+  heroTitle(); typeLine();
 }
 let seen = false; try { seen = sessionStorage.getItem('intro') === '1'; } catch {}
-if (reduce || seen || !document.getElementById('intro')) { intro.remove(); introDone = true; scramble($('h1'), brand); try { sessionStorage.setItem('intro', '1'); } catch {} }
+if (reduce || pro || seen || !document.getElementById('intro')) { intro.remove(); introDone = true; heroTitle(); if (!pro) try { sessionStorage.setItem('intro', '1'); } catch {} }
 else {
   document.body.classList.add('intro');
   $('skip').textContent = t('skip');

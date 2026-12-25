@@ -16,6 +16,7 @@ p{margin:0}
 body:not(.home) #rain{opacity:.7}
 .page,.nav,footer{position:relative;z-index:1}
 .band{padding:clamp(48px,7vw,110px) max(5vw,16px)}
+.band.alt{background:rgba(2,10,28,.35)}
 .wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mute);font-size:17px;max-width:62ch}
 .glow{color:#fff;text-shadow:0 0 18px rgba(47,123,255,.9),0 0 2px #cfe2ff}
@@ -238,3 +239,4 @@ body.warp{overflow:hidden}
 @media(max-width:420px){.links a{padding:10px 5px;font-size:13px}}
 footer a.team{color:var(--mute)}
 footer a.team:hover{color:var(--glow)}
+.shot .art{display:block;width:100%;aspect-ratio:16/10}
