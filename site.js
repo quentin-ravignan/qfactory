@@ -24,7 +24,7 @@ fr:{team:'Espace équipe',navTech:'Technos',techPrompt:'cat ./stack',techTitle:'
  stackCats:['IA','Google, Microsoft, Apple et bureautique','Messagerie et réseaux','Cloud et données','Paiement et commerce','Automatisation et connecteurs','Sites et design'],
  techNote:'Les marques et logos cités appartiennent à leurs propriétaires. Nous les utilisons pour nos clients ; nous ne sommes affiliés à aucun d\'entre eux.',navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Système en ligne.','Votre Tech pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
  st1:'projets réalisés',st2:'langues livrées',st3:'pays',st3v:'France · Sénégal · Philippines · Portugal',st4:'premier écran',st4v:'en quelques jours',
- type:'{b} conçoit, code et fait tourner vos sites, apps, IA, cloud et emails. Un abonnement mensuel, un seul interlocuteur.',
+ type:'{b} vous aide à concevoir, créer et faire tourner vos apps, sites web, données, cloud et emails grâce à des automatisations IA. Un abonnement mensuel, un seul interlocuteur.',
  choicePrompt:"un choix s'impose",choiceTitle:'Vous restez chez votre fournisseur actuel, ou vous passez chez {B}&nbsp;?',
  blueT:'Pilule bleue',blueD:'Je passe chez {B}. Montrez-moi ce que cela coûterait.',redT:'Pilule rouge',redD:'Je reste avec mon fournisseur actuel.',
  quizPrompt:'devis express, en 30 secondes',qEmp:'Combien de personnes dans votre équipe&nbsp;?',qEmpAria:'Nombre de personnes',qNeeds:'De quoi avez-vous besoin&nbsp;?',qCli:'Combien de clients avez-vous&nbsp;?',
@@ -60,7 +60,7 @@ en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technolo
  stackCats:['AI','Google, Microsoft, Apple and office','Messaging and social','Cloud and data','Payments and commerce','Automation and connectors','Websites and design'],
  techNote:'Brands and logos belong to their owners. We use them for our clients; we are not affiliated with any of them.',navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System online.','Your Tech could be simpler.','Another choice exists.','Come in.'],skip:'Skip',ctaPill:'Choose your pill',ctaProj:'See the projects',
  st1:'projects delivered',st2:'languages shipped',st3:'countries',st3v:'France · Senegal · Philippines · Portugal',st4:'first screen',st4v:'within days',
- type:'{b} designs, builds and runs your websites, apps, AI, cloud and email. One monthly subscription, one point of contact.',
+ type:'{b} helps you design, build and run your apps, websites, data, cloud and email through AI automations. One monthly subscription, one point of contact.',
  choicePrompt:'time to choose',choiceTitle:'Do you stay with your current provider, or switch to {B}?',
  blueT:'Blue pill',blueD:'I switch to {B}. Show me what it would cost.',redT:'Red pill',redD:'I stay with my current provider.',
  quizPrompt:'express quote, in 30 seconds',qEmp:'How many people are on your team?',qEmpAria:'Number of people',qNeeds:'What do you need?',qCli:'How many customers do you have?',
@@ -96,7 +96,7 @@ pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTit
  stackCats:['IA','Google, Microsoft, Apple e escritório','Mensagens e redes','Nuvem e dados','Pagamento e comércio','Automação e conectores','Sites e design'],
  techNote:'As marcas e logos citados pertencem aos seus donos. Nós os usamos para nossos clientes; não somos afiliados a nenhum deles.',navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Sistema online.','Sua Tech poderia ser mais simples.','Existe outra escolha.','Entre.'],skip:'Pular',ctaPill:'Escolha sua pílula',ctaProj:'Ver os projetos',
  st1:'projetos realizados',st2:'idiomas entregues',st3:'países',st3v:'França · Senegal · Filipinas · Portugal',st4:'primeira tela',st4v:'em poucos dias',
- type:'{b} projeta, desenvolve e mantém seus sites, apps, IA, nuvem e e-mails. Uma assinatura mensal, um único contato.',
+ type:'{b} ajuda você a projetar, desenvolver e manter seus apps, sites, dados, nuvem e e-mails com automações de IA. Uma assinatura mensal, um único contato.',
  choicePrompt:'hora de escolher',choiceTitle:'Você fica com seu fornecedor atual ou vem para a {B}?',
  blueT:'Pílula azul',blueD:'Eu mudo para a {B}. Mostre quanto custaria.',redT:'Pílula vermelha',redD:'Eu fico com meu fornecedor atual.',
  quizPrompt:'orçamento expresso, em 30 segundos',qEmp:'Quantas pessoas há na sua equipe?',qEmpAria:'Número de pessoas',qNeeds:'Do que você precisa?',qCli:'Quantos clientes você tem?',
@@ -132,7 +132,7 @@ es:{team:'Área del equipo',navTech:'Tecnología',techPrompt:'cat ./stack',techT
  stackCats:['IA','Google, Microsoft, Apple y ofimática','Mensajería y redes','Nube y datos','Pagos y comercio','Automatización y conectores','Sitios y diseño'],
  techNote:'Las marcas y los logos citados pertenecen a sus propietarios. Los utilizamos para nuestros clientes; no estamos afiliados a ninguno de ellos.',navHome:'Inicio',navProj:'Proyectos',navContact:'Contacto',intro:['Sistema en línea.','Su Tech podría ser más sencilla.','Existe otra opción.','Entre.'],skip:'Saltar',ctaPill:'Elija su píldora',ctaProj:'Ver los proyectos',
  st1:'proyectos realizados',st2:'idiomas entregados',st3:'países',st3v:'Francia · Senegal · Filipinas · Portugal',st4:'primera pantalla',st4v:'en pocos días',
- type:'{b} diseña, programa y mantiene sus sitios, apps, IA, nube y emails. Una suscripción mensual, un único interlocutor.',
+ type:'{b} le ayuda a diseñar, crear y gestionar sus apps, sitios web, datos, nube y emails mediante automatizaciones con IA. Una suscripción mensual, un único interlocutor.',
  choicePrompt:'hay que elegir',choiceTitle:'¿Se queda con su proveedor actual o se pasa a {B}?',
  blueT:'Píldora azul',blueD:'Me paso a {B}. Muéstreme cuánto costaría.',redT:'Píldora roja',redD:'Me quedo con mi proveedor actual.',
  quizPrompt:'presupuesto exprés, en 30 segundos',qEmp:'¿Cuántas personas hay en su equipo?',qEmpAria:'Número de personas',qNeeds:'¿Qué necesita?',qCli:'¿Cuántos clientes tiene?',
@@ -165,21 +165,21 @@ es:{team:'Área del equipo',navTech:'Tecnología',techPrompt:'cat ./stack',techT
 };
 
 /* ---------- Version institutionnelle : textes qui remplacent ceux de T ---------- */
-for (const [l, x] of Object.entries({fr:'Version pro', en:'Pro version', pt:'Versão pro', es:'Versión pro'})) T[l].lookBtn = x;
+for (const [l, x] of Object.entries({fr:'Style du site', en:'Site style', pt:'Estilo do site', es:'Estilo del sitio'})) T[l].lookLabel = x;
 const PRO = {
-fr:{lookBtn:'Version Matrix',heroTitle:'Vos outils numériques, conçus et gérés par une seule équipe',ctaPill:'Estimer mon abonnement',choiceTitle:'Estimez votre abonnement mensuel',quizPrompt:'Trois questions, une estimation immédiate',svcTitle:'Nos services',
+fr:{heroTitle:'Vos outils numériques, conçus et gérés par une seule équipe',ctaPill:'Estimer mon abonnement',choiceTitle:'Estimez votre abonnement mensuel',quizPrompt:'Trois questions, une estimation immédiate',svcTitle:'Nos services',
  qFor:(n) => 'Estimation pour ' + n + ' personne' + (n>1?'s':''),
  techLede:"Nous développons avec l'aide de l'IA, puis nous relisons, testons et mettons en ligne chaque livraison. Ce qui prenait des mois se fait en quelques jours. Nous nous appuyons sur les services que vous utilisez déjà.",
  why:[["Développement assisté par l'IA","L'IA accélère l'écriture du code. Nous gardons la main sur l'architecture, la sécurité et la qualité."],['Des services éprouvés','Emails, paiements, cartes, messagerie, stockage : nous relions entre eux les meilleurs services existants.'],...T.fr.why.slice(2)]},
-en:{lookBtn:'Matrix version',heroTitle:'Your digital tools, built and run by one team',ctaPill:'Estimate my subscription',choiceTitle:'Estimate your monthly subscription',quizPrompt:'Three questions, an immediate estimate',svcTitle:'Our services',
+en:{heroTitle:'Your digital tools, built and run by one team',ctaPill:'Estimate my subscription',choiceTitle:'Estimate your monthly subscription',quizPrompt:'Three questions, an immediate estimate',svcTitle:'Our services',
  qFor:(n) => 'Estimate for ' + n + ' ' + (n>1?'people':'person'),
  techLede:'We develop with the help of AI, then review, test and ship every release ourselves. What used to take months takes days. We build on the services you already use.',
  why:[['AI-assisted development','AI speeds up the writing of code. We stay in charge of architecture, security and quality.'],['Proven services','Email, payments, maps, messaging, storage: we connect the best existing services to each other.'],...T.en.why.slice(2)]},
-pt:{lookBtn:'Versão Matrix',heroTitle:'Suas ferramentas digitais, criadas e mantidas por uma única equipe',ctaPill:'Estimar minha assinatura',choiceTitle:'Estime sua assinatura mensal',quizPrompt:'Três perguntas, uma estimativa imediata',svcTitle:'Nossos serviços',
+pt:{heroTitle:'Suas ferramentas digitais, criadas e mantidas por uma única equipe',ctaPill:'Estimar minha assinatura',choiceTitle:'Estime sua assinatura mensal',quizPrompt:'Três perguntas, uma estimativa imediata',svcTitle:'Nossos serviços',
  qFor:(n) => 'Estimativa para ' + n + ' pessoa' + (n>1?'s':''),
  techLede:'Desenvolvemos com a ajuda da IA e depois revisamos, testamos e colocamos no ar cada entrega. O que levava meses leva dias. Trabalhamos com os serviços que você já usa.',
  why:[['Desenvolvimento assistido por IA','A IA acelera a escrita do código. Nós cuidamos da arquitetura, da segurança e da qualidade.'],['Serviços comprovados','E-mail, pagamentos, mapas, mensagens, armazenamento: conectamos entre si os melhores serviços existentes.'],...T.pt.why.slice(2)]},
-es:{lookBtn:'Versión Matrix',heroTitle:'Sus herramientas digitales, creadas y gestionadas por un solo equipo',ctaPill:'Calcular mi suscripción',choiceTitle:'Calcule su suscripción mensual',quizPrompt:'Tres preguntas, una estimación inmediata',svcTitle:'Nuestros servicios',
+es:{heroTitle:'Sus herramientas digitales, creadas y gestionadas por un solo equipo',ctaPill:'Calcular mi suscripción',choiceTitle:'Calcule su suscripción mensual',quizPrompt:'Tres preguntas, una estimación inmediata',svcTitle:'Nuestros servicios',
  qFor:(n) => 'Estimación para ' + n + ' persona' + (n>1?'s':''),
  techLede:'Desarrollamos con ayuda de la IA y luego revisamos, probamos y publicamos cada entrega. Lo que antes llevaba meses se hace en días. Nos apoyamos en los servicios que usted ya utiliza.',
  why:[['Desarrollo asistido por IA','La IA acelera la escritura del código. Nosotros controlamos la arquitectura, la seguridad y la calidad.'],['Servicios probados','Email, pagos, mapas, mensajería, almacenamiento: conectamos entre sí los mejores servicios existentes.'],...T.es.why.slice(2)]}
@@ -525,11 +525,12 @@ document.addEventListener('click', (e) => {
   fillRain(); burst = 40; document.body.classList.add('warp');
   setTimeout(() => { location.href = u.href; }, 1000);
 });
-addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('warp'); });
+addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('warp'); $('look').value = pro ? 'pro' : 'matrix'; });
 let arrived = false; try { arrived = sessionStorage.getItem('warp') === '1'; sessionStorage.removeItem('warp'); } catch {}
 if (arrived && !reduce && !pro) { fillRain(); burst = 25; document.body.classList.add('warp'); setTimeout(() => document.body.classList.remove('warp'), 250); }
-$('look').addEventListener('click', () => {
-  pro = !pro;
+$('look').value = pro ? 'pro' : 'matrix';
+$('look').addEventListener('change', () => {
+  pro = $('look').value === 'pro';
   document.documentElement.dataset.look = pro ? 'pro' : 'matrix'; store.set('look', pro ? 'pro' : 'matrix');
   // Un ?look= resté dans l'adresse annulerait ce choix au prochain chargement.
   const u = new URL(location.href); if (u.searchParams.has('look')) { u.searchParams.delete('look'); history.replaceState(null, '', u); }

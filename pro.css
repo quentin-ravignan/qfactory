@@ -1,11 +1,13 @@
 /* Version institutionnelle : s'applique par-dessus site.css quand <html data-look="pro">.
    Fond blanc, bleu profond, titres Source Serif 4, textes Inter. Aucun effet Matrix. */
 
-/* Bouton de changement de style (les deux versions) */
-.look{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:rgba(6,22,52,.7);color:var(--mute);font:600 12px var(--mono);white-space:nowrap;cursor:pointer}
-.look:hover{color:#fff;border-color:rgba(47,123,255,.6)}
+/* Liste Matrix / Classic (les deux versions) */
+.look{position:relative;flex:none}
+.look select{appearance:none;min-height:40px;padding:0 28px 0 12px;border:1px solid var(--line);border-radius:8px;background:rgba(6,22,52,.7);color:var(--ink);font:600 13px var(--mono);cursor:pointer}
+.look select:hover{border-color:var(--blue)}
+.look option{background:var(--bg);color:var(--ink)}
+.look::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border:solid var(--glow);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .hero-work,.logo{display:none}
-@media(max-width:600px){.look{padding:0 8px;font-size:11px}}
 
 html[data-look=pro]{color-scheme:light;--bg:#fff;--bg2:#fff;--ink:#14213a;--mute:#4d5a70;--line:#d5dae2;--blue:#17479e;--glow:#17479e;--red:#b3261e;--deep:#0f2d66;--soft:#f3f4f6;--mono:Inter,system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif}
 [data-look=pro] #rain,[data-look=pro] #intro{display:none}
@@ -28,8 +30,7 @@ html[data-look=pro]{color-scheme:light;--bg:#fff;--bg2:#fff;--ink:#14213a;--mute
 [data-look=pro] .logo:hover{color:var(--blue)}
 [data-look=pro] .links{margin-right:auto}
 [data-look=pro] .links a[aria-current=page]{color:var(--blue);background:none;box-shadow:inset 0 -2px 0 var(--blue);border-radius:0}
-[data-look=pro] .look{background:#fff;color:var(--ink)}
-[data-look=pro] .look:hover{color:var(--blue);border-color:var(--blue)}
+[data-look=pro] .look select{background:#fff}
 
 /* héros */
 [data-look=pro] .hero{min-height:0;padding:0;background:#fff}
