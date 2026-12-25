@@ -5,3 +5,5 @@ Site vitrine (sites web, apps, IA, cloud, outils, emails) : accueil avec pluie d
 Site statique en trois pages (`index.html`, `projets.html`, `contact.html`) qui partagent `site.css` et `site.js`, captures dans `img/`. Une seconde de pluie Matrix plein écran à chaque changement de page. Dans `site.js` : le nom de l'entreprise (`brand`), le domaine email (`DOMAIN`) et la grille de prix dans `NEEDS`.
 
 Deux styles au choix, avec la liste en haut à droite : Matrix (par défaut) et Classic, la version institutionnelle. Le choix est gardé d'une page et d'une visite à l'autre (`look.js`). `?look=classic` à la fin d'un lien ouvre directement la version institutionnelle. Son apparence est dans `pro.css`, ses textes propres dans `PRO` (`site.js`).
+
+Les fichiers CSS et JS sont chargés avec un numéro de version (`?v=...`) dans les quatre pages. Il faut le changer à chaque mise à jour, sinon les visiteurs peuvent garder l'ancienne version en cache.

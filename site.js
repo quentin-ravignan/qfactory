@@ -381,7 +381,7 @@ function applyText(){
   document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   document.querySelectorAll('[data-brand]').forEach(el => el.textContent = brand);
-  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  $('lang').value = lang;
   $('chips').setAttribute('aria-label', t('catsAria'));
   $('svc').innerHTML = SERVICES.map(([i,d]) => '<article>' + ICON[i] + '<h3>' + d[lang][0] + '</h3><p>' + d[lang][1] + '</p></article>').join('');
   $('strip').innerHTML = P.filter(p => p.img && !p.phone).map(p => '<a href="projets.html#pr-' + p.id + '"><div class="shot"><img loading="lazy" src="' + p.img + '" alt=""></div><span>' + esc(p.name) + '</span><small>' + esc(p[lang].kind) + '</small></a>').join('');
@@ -399,9 +399,8 @@ function applyText(){
 }
 
 /* ---------- Langue ---------- */
-document.querySelector('.lang').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === lang) return;
-  lang = b.dataset.l; store.set('lang', lang); burst = 20; applyText(); if (pro) heroTitle();
+$('lang').addEventListener('change', () => {
+  lang = $('lang').value; store.set('lang', lang); burst = 20; applyText(); if (pro) heroTitle();
   document.querySelectorAll('[data-scr]').forEach(el => scramble(el, el.textContent));
 });
 
