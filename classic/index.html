@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html data-only="pro" data-root="../" lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q Factory</title>
+<meta name="description" content="Sites web, applications, IA, cloud, outils internes et emails, conçus et livrés sur mesure, au mois.">
+<script src="../look.js?v=20261225-2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=20261225-2">
+<link rel="stylesheet" href="../pro.css?v=20261225-2">
+</head>
+<body class="home" data-page="accueil">
+<div id="intro" role="presentation"><div id="lines"></div><button id="skip" type="button"></button></div>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<nav class="nav" id="nav">
+  <a class="logo" href="index.html">Q Factory</a>
+  <div class="links">
+      <a href="index.html" data-p="accueil" data-i18n="navHome"></a>
+      <a href="projets.html" data-p="projets" data-i18n="navProj"></a>
+      <a href="tech.html" data-p="tech" data-i18n="navTech"></a>
+      <a href="contact.html" data-p="contact" data-i18n="navContact"></a>
+  </div>
+  <div class="right">
+    <div class="dd"><select id="lang" aria-label="Language / Langue / Idioma" autocomplete="off"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="es" lang="es">Español</option><option value="pt" lang="pt">Português</option></select></div>
+  </div>
+</nav>
+
+<main class="page" id="p-accueil">
+  <header class="hero"><div class="wrap" style="width:100%"><div class="hero-text">
+    <h1 class="glow" id="h1">Q Factory</h1>
+    <p class="type" id="type"></p>
+    <div class="cta">
+      <a class="btn main" href="#choix" data-i18n="ctaPill"></a>
+      <a class="btn" href="projets.html" data-i18n="ctaProj"></a>
+    </div>
+    </div>
+    <div class="hero-work" aria-hidden="true"><img loading="lazy" src="../img/surfrider.jpg" width="1440" height="900" alt=""><img loading="lazy" src="../img/alab.jpg" width="1440" height="900" alt=""></div>
+  </div></header>
+
+  <section class="band choice" id="choix"><div class="wrap">
+    <p class="prompt" data-i18n="choicePrompt"></p>
+    <h2 style="margin-top:10px" data-i18n="choiceTitle"></h2>
+    <div class="pills">
+      <button class="pill b" type="button" id="pillBlue" aria-pressed="false" aria-controls="blue">
+        <div class="caps" aria-hidden="true"></div>
+        <strong data-i18n="blueT"></strong>
+        <span data-i18n="blueD"></span>
+      </button>
+      <button class="pill r" type="button" id="pillRed" aria-pressed="false" aria-controls="red">
+        <div class="caps" aria-hidden="true"></div>
+        <strong data-i18n="redT"></strong>
+        <span data-i18n="redD"></span>
+      </button>
+    </div>
+
+    <div class="panel" id="blue" hidden>
+      <p class="prompt" data-i18n="quizPrompt"></p>
+      <form id="quiz" style="margin-top:16px">
+        <div class="q">
+          <label for="empN" data-i18n="qEmp"></label>
+          <div class="emp"><input type="range" id="empR" min="1" max="200" value="12" data-i18n-aria="qEmpAria"><input type="number" id="empN" min="1" max="2000" value="12"></div>
+        </div>
+        <fieldset>
+          <legend data-i18n="qNeeds"></legend>
+          <div class="needs" id="needs"></div>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="qCli"></legend>
+          <div class="seg" id="cli"></div>
+        </fieldset>
+      </form>
+      <div class="quote" id="quote" aria-live="polite"></div>
+    </div>
+
+    <div class="panel" id="red" hidden>
+      <div class="redbox">
+        <p class="prompt" style="color:#ff8a96" data-i18n="redPrompt"></p>
+        <h3 data-i18n="redTitle"></h3>
+        <p class="lede" data-i18n="redText"></p>
+        <form id="redForm">
+          <label for="redMail" style="position:absolute;left:-9999px" data-i18n="redLabel"></label>
+          <input type="email" id="redMail" required data-i18n-ph="redPh" autocomplete="email">
+          <button class="btn red" type="submit" data-i18n="redBtn"></button>
+        </form>
+        <div class="out" id="redOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div></section>
+
+
+  <section class="band"><div class="wrap">
+    <div class="head">
+      <h2 data-i18n="svcTitle"></h2>
+      <p class="lede" data-i18n="svcLede"></p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <div class="head">
+      <h2 data-i18n="lastTitle"></h2>
+      <a class="btn" href="projets.html" data-i18n="allProj"></a>
+    </div>
+    <div class="strip" id="strip"></div>
+  </div></section>
+</main>
+
+<footer>
+  <span data-i18n="foot1"></span>
+  <span><span data-i18n="foot2"></span> · <a class="team" href="../admin/" data-i18n="team"></a></span>
+</footer>
+
+<script src="../site.js?v=20261225-2"></script>
+</body>
+</html>

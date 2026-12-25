@@ -1,9 +1,11 @@
 /* Choix du style avant l'affichage de la page : 'matrix' (par défaut) ou 'pro'.
-   Un lien avec ?look=classic (ou pro) ou ?look=matrix ouvre directement la version voulue. */
+   Un lien avec ?look=classic (ou pro) ou ?look=matrix ouvre directement la version voulue.
+   Dans classic/ et matrix/, data-only impose le style, sans changer le choix gardé pour le reste du site. */
 {
-  let look = new URLSearchParams(location.search).get('look');
+  const only = document.documentElement.dataset.only;
+  let look = only || new URLSearchParams(location.search).get('look');
   if (look === 'classic') look = 'pro';
-  try {
+  if (!only) try {
     if (look === 'pro' || look === 'matrix') localStorage.setItem('look', look);
     else look = localStorage.getItem('look');
   } catch {}
