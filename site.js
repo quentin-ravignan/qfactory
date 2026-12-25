@@ -53,7 +53,7 @@ fr:{team:'Espace équipe',navTech:'Technos',techPrompt:'cat ./stack',techTitle:'
  qMsg:(b,n,L,w,t) => 'Bonjour,\nJe souhaite passer chez ' + b + '.\nÉquipe : ' + n + ' personne' + (n>1?'s':'') + '\nBesoins : ' + L + '\nClients : ' + w + '\nDevis indicatif : ' + t + ' HT / mois.\n\nPouvez-vous me recontacter ?',
  redMsg:(m) => "Bonjour,\nJ'ai pris la pilule rouge, mais je veux bien être recontacté plus tard.\nMon email : " + m,
  hello:'Bonjour,',interest:'Je suis intéressé·e par : ',bye:'À bientôt !',
- mailOpen:(m) => 'Votre messagerie s\'ouvre avec le message. Sinon, copiez-le et envoyez-le à ' + m + ' :',copied:'Copié.',selectCopy:'Sélectionnez le texte pour le copier.',mockAria:"Aperçu redessiné de l'application Foxerie",shotAlt:"Capture d'écran de ",mockup:'Maquette avec données fictives · photo aérienne : IGN'},
+ mailOpen:(m) => 'Votre messagerie s\'ouvre avec le message. Sinon, copiez-le et envoyez-le à ' + m + ' :',copied:'Copié.',selectCopy:'Sélectionnez le texte pour le copier.',mockAria:"Aperçu redessiné de l'application Foxerie",shotAlt:"Capture d'écran de ",mockup:'Maquette avec données fictives · photo aérienne : IGN',mockupSite:'Maquette de site vitrine · photos du domaine'},
 en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technologies',
  techLede:'We work with vibe coding: we describe what you want to an AI coding assistant, then review, test and ship. What used to take months takes days. And we reinvent nothing: we put together the services you already use.',
  why:[['Vibe coding','Claude writes the code with us. We stay in charge of architecture, security and quality.'],['Nothing to reinvent','Email, payments, maps, messaging, storage: it all exists. We wire the best services together.'],['Connectors everywhere','APIs and MCP connectors link your tools to each other and to AI: an assistant that reads your email, fills your spreadsheets, answers on WhatsApp.'],['Your accounts, your name','Tools are built on your own accounts. If you leave, everything stays with you.']],
@@ -89,7 +89,7 @@ en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technolo
  qMsg:(b,n,L,w,t) => 'Hello,\nI would like to switch to ' + b + '.\nTeam: ' + n + ' ' + (n>1?'people':'person') + '\nNeeds: ' + L + '\nCustomers: ' + w + '\nIndicative quote: ' + t + ' excl. VAT / month.\n\nCould you get back to me?',
  redMsg:(m) => 'Hello,\nI took the red pill, but I am happy to be contacted later.\nMy email: ' + m,
  hello:'Hello,',interest:'I am interested in: ',bye:'Talk soon!',
- mailOpen:(m) => 'Your email app opens with the message. Otherwise, copy it and send it to ' + m + ':',copied:'Copied.',selectCopy:'Select the text to copy it.',mockAria:'Redrawn preview of the Foxerie app',shotAlt:'Screenshot of ',mockup:'Mock-up with sample data · aerial photo: IGN'},
+ mailOpen:(m) => 'Your email app opens with the message. Otherwise, copy it and send it to ' + m + ':',copied:'Copied.',selectCopy:'Select the text to copy it.',mockAria:'Redrawn preview of the Foxerie app',shotAlt:'Screenshot of ',mockup:'Mock-up with sample data · aerial photo: IGN',mockupSite:'Mock-up of a website · photos from the estate'},
 pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTitle:'Tecnologias',
  techLede:'Trabalhamos com vibe coding: descrevemos para uma IA de código o que você quer, depois revisamos, testamos e colocamos no ar. O que levava meses leva dias. E não reinventamos nada: juntamos os serviços que você já usa.',
  why:[['Vibe coding','O Claude escreve o código com a gente. Nós cuidamos da arquitetura, da segurança e da qualidade.'],['Nada a reinventar','E-mail, pagamentos, mapas, mensagens, armazenamento: tudo já existe. Nós conectamos os melhores serviços.'],['Conectores em todo lugar','APIs e conectores MCP ligam suas ferramentas entre si e à IA: um assistente que lê seus e-mails, preenche suas planilhas, responde no WhatsApp.'],['Suas contas, seu nome','As ferramentas ficam nas suas contas. Se você sair, tudo continua com você.']],
@@ -125,7 +125,7 @@ pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTit
  qMsg:(b,n,L,w,t) => 'Olá,\nGostaria de mudar para a ' + b + '.\nEquipe: ' + n + ' pessoa' + (n>1?'s':'') + '\nNecessidades: ' + L + '\nClientes: ' + w + '\nOrçamento indicativo: ' + t + ' sem impostos / mês.\n\nPodem entrar em contato?',
  redMsg:(m) => 'Olá,\nTomei a pílula vermelha, mas aceito ser contatado mais tarde.\nMeu e-mail: ' + m,
  hello:'Olá,',interest:'Tenho interesse em: ',bye:'Até breve!',
- mailOpen:(m) => 'Seu e-mail abre com a mensagem. Se não abrir, copie e envie para ' + m + ':',copied:'Copiado.',selectCopy:'Selecione o texto para copiar.',mockAria:'Prévia redesenhada do app Foxerie',shotAlt:'Captura de tela de ',mockup:'Maquete com dados fictícios · foto aérea: IGN'},
+ mailOpen:(m) => 'Seu e-mail abre com a mensagem. Se não abrir, copie e envie para ' + m + ':',copied:'Copiado.',selectCopy:'Selecione o texto para copiar.',mockAria:'Prévia redesenhada do app Foxerie',shotAlt:'Captura de tela de ',mockup:'Maquete com dados fictícios · foto aérea: IGN',mockupSite:'Maquete de site · fotos da propriedade'},
 es:{team:'Área del equipo',navTech:'Tecnología',techPrompt:'cat ./stack',techTitle:'Tecnologías',
  techLede:'Trabajamos con vibe coding: describimos a una IA de código lo que usted quiere y luego revisamos, probamos y publicamos. Lo que antes llevaba meses se hace en días. Y no reinventamos nada: combinamos los servicios que usted ya utiliza.',
  why:[['Vibe coding','Claude escribe el código con nosotros. Nosotros controlamos la arquitectura, la seguridad y la calidad.'],['Nada que reinventar','Email, pagos, mapas, mensajería, almacenamiento: todo existe ya. Conectamos entre sí los mejores servicios.'],['Conectores en todas partes','Las API y los conectores MCP unen sus herramientas entre sí y con la IA: un asistente que lee sus emails, rellena sus hojas de cálculo y responde por WhatsApp.'],['Sus cuentas, su nombre','Las herramientas se crean en sus propias cuentas. Si se va, todo se queda con usted.']],
@@ -161,7 +161,7 @@ es:{team:'Área del equipo',navTech:'Tecnología',techPrompt:'cat ./stack',techT
  qMsg:(b,n,L,w,t) => 'Hola:\nMe gustaría pasarme a ' + b + '.\nEquipo: ' + n + ' persona' + (n>1?'s':'') + '\nNecesidades: ' + L + '\nClientes: ' + w + '\nPresupuesto orientativo: ' + t + ' sin IVA / mes.\n\n¿Pueden contactarme?',
  redMsg:(m) => 'Hola:\nHe tomado la píldora roja, pero acepto que me contacten más adelante.\nMi email: ' + m,
  hello:'Hola:',interest:'Me interesa: ',bye:'¡Hasta pronto!',
- mailOpen:(m) => 'Su correo se abre con el mensaje. Si no, cópielo y envíelo a ' + m + ':',copied:'Copiado.',selectCopy:'Seleccione el texto para copiarlo.',mockAria:'Vista previa redibujada de la app Foxerie',shotAlt:'Captura de pantalla de ',mockup:'Maqueta con datos ficticios · foto aérea: IGN'}
+ mailOpen:(m) => 'Su correo se abre con el mensaje. Si no, cópielo y envíelo a ' + m + ':',copied:'Copiado.',selectCopy:'Seleccione el texto para copiarlo.',mockAria:'Vista previa redibujada de la app Foxerie',shotAlt:'Captura de pantalla de ',mockup:'Maqueta con datos ficticios · foto aérea: IGN',mockupSite:'Maqueta de sitio web · fotos de la finca'}
 };
 
 /* ---------- Version institutionnelle : textes qui remplacent ceux de T ---------- */
@@ -210,7 +210,7 @@ const P = [
    pt:{"kind":"Site de associação + área de membros","for":"Uma associação de proteção do litoral em Dakar, seus voluntários, parceiros e o público.","desc":"A Surfrider Senegal tinha um site estático e dados espalhados em planilhas. Entregamos um site em três idiomas que publica as análises de água ao vivo, uma loja paga com Wave e uma área de membros que gerencia as finanças e os projetos da associação.","feat":["Mapa ao vivo da qualidade da água em 6 praias de Dakar, com histórico das coletas","Site em uolofe, francês e inglês","Loja com pagamento Wave, pedidos pelo WhatsApp","Área de membros com login Google: finanças, painel e fluxo de caixa, gestão de projetos","Monitoramento automático de notícias e financiamentos, atualizado diariamente","Um jogo de surf em 3D para conscientizar"]},
    es:{desc:'Surfrider Senegal tenía un sitio estático y datos dispersos en hojas de cálculo. Entregamos un sitio trilingüe que publica los análisis de agua en directo, una tienda que se paga con Wave y un área de socios que gestiona las finanzas y los proyectos de la asociación.',kind:'Sitio de asociación + área de socios',for:'Una asociación de protección del litoral en Dakar, sus voluntarios, sus socios y el público.',
      feat:['Mapa en directo de la calidad del agua en 6 playas de Dakar, con el historial de muestras','Sitio en wolof, francés e inglés','Tienda con pago Wave, pedidos por WhatsApp','Área de socios con acceso de Google: finanzas, panel y tesorería, gestión de proyectos','Seguimiento automático de noticias y financiación, actualizado cada día','Un juego de surf en 3D para sensibilizar']}},
-  {id:'ravignan',name:'Domaine de Ravignan',cat:'app',img:'img/ravignan.jpg',url:'https://app.armagnac-ravignan.com/',tags:['Supabase','SumUp','PWA','SMS'],
+  {id:'ravignan',gal:['img/ravignan-2.jpg','img/ravignan-3.jpg'],mockup:'mockupSite',name:'Domaine de Ravignan',cat:'app',img:'img/ravignan.jpg',url:'https://app.armagnac-ravignan.com/',tags:['Supabase','SumUp','PWA','SMS'],
    fr:{desc:"Les ventes privées se faisaient sur carnet, avec des factures ressaisies le soir. L'application tient sur un téléphone : on vend, on encaisse par carte, la facture part toute seule et le stock se met à jour pour toute l'équipe.",kind:'Application de caisse et de gestion',for:"Une maison d'armagnac familiale : les vendeurs sur les ventes privées et les administrateurs du domaine.",
      feat:['Caisse et stock des ventes privées, sur téléphone','Factures numérotées envoyées automatiquement par email ou SMS','Paiement par carte avec SumUp, avoirs et remboursements','Fichier clients, prospection B2B et tableau de bord des ventes',"Remerciements et demandes d'avis envoyés une semaine après chaque vente",'Connexion Google ou email, droits par rôle'],
      priv:"Application privée : l'adresse mène à l'écran de connexion."},
@@ -229,7 +229,7 @@ const P = [
      feat:['Ações conforme o que cada um pode dar: tempo, voz, um pequeno gesto ou uma doação','Guia de Lisboa com lojas a granel, mercados e mercearias orgânicas, com a fonte de cada endereço','Fichas de um minuto: um fato com fonte, três passos possíveis','Um sol que ganha um raio a cada ação realizada','Em inglês, português e francês']},
    es:{desc:'The Good People reúne cada mes a unas cincuenta personas en Lisboa en torno a una causa. La app prolonga esos encuentros: se elige lo que a uno le importa y ella propone dónde ayudar, dónde comprar mejor y qué hacer hoy mismo.',kind:'App móvil de acción ciudadana',for:'Una comunidad comprometida de Lisboa y todos los que quieren ayudar sin saber por dónde empezar.',
      feat:['Acciones según lo que cada uno puede dar: tiempo, voz, un pequeño gesto o un donativo','Directorio de Lisboa con tiendas a granel, mercados y comercios ecológicos, con la fuente de cada dirección','Fichas de un minuto: un dato con su fuente, tres pasos posibles','Un sol que gana un rayo con cada acción realizada','En inglés, portugués y francés']}},
-  {id:'africaren',gal:['img/africaren-2.jpg','img/africaren-3.jpg'],name:'Africa REN',cat:'app',phone:true,mockup:true,img:'img/africaren.jpg',url:'',tags:['AppSheet','Mobile'],
+  {id:'africaren',gal:['img/africaren-2.jpg','img/africaren-3.jpg'],name:'Africa REN',cat:'app',phone:true,mockup:'mockup',img:'img/africaren.jpg',url:'',tags:['AppSheet','Mobile'],
    fr:{desc:"Africa REN développe et exploite des centrales solaires en Afrique de l'Ouest. Pour l'une d'elles, nous avons créé une application AppSheet qui sert à suivre l'installation et à réaliser les contrôles.",kind:"Application de suivi d'une centrale solaire",for:"Les équipes chargées du suivi et des contrôles d'une centrale solaire en Afrique de l'Ouest.",
      feat:['Suivi de la centrale solaire','Contrôles saisis directement dans l\'application','Conçue avec AppSheet, utilisable sur téléphone']},
    en:{desc:'Africa REN develops and operates solar power plants in West Africa. For one of them, we built an AppSheet app used to monitor the site and carry out checks.',kind:'Solar plant monitoring app',for:'The teams in charge of monitoring and checking a solar power plant in West Africa.',
@@ -381,7 +381,7 @@ function applyText(){
   document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = t(el.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   document.querySelectorAll('[data-brand]').forEach(el => el.textContent = brand);
-  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  $('lang').value = lang;
   $('chips').setAttribute('aria-label', t('catsAria'));
   $('svc').innerHTML = SERVICES.map(([i,d]) => '<article>' + ICON[i] + '<h3>' + d[lang][0] + '</h3><p>' + d[lang][1] + '</p></article>').join('');
   $('strip').innerHTML = P.filter(p => p.img && !p.phone).map(p => '<a href="projets.html#pr-' + p.id + '"><div class="shot"><img loading="lazy" src="' + p.img + '" alt=""></div><span>' + esc(p.name) + '</span><small>' + esc(p[lang].kind) + '</small></a>').join('');
@@ -399,19 +399,21 @@ function applyText(){
 }
 
 /* ---------- Langue ---------- */
-document.querySelector('.lang').addEventListener('click', (e) => {
-  const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === lang) return;
-  lang = b.dataset.l; store.set('lang', lang); burst = 20; applyText(); if (pro) heroTitle();
+$('lang').addEventListener('change', () => {
+  lang = $('lang').value; store.set('lang', lang); burst = 20; applyText(); if (pro) heroTitle();
   document.querySelectorAll('[data-scr]').forEach(el => scramble(el, el.textContent));
 });
 
 /* ---------- Projets ---------- */
+// Dans classic/ et matrix/, les images sont un dossier plus haut.
+const BASE = document.documentElement.dataset.root || '';
+for (const p of P) { if (p.img) p.img = BASE + p.img; if (p.gal) p.gal = p.gal.map((g) => BASE + g); }
 const CATS = ['tous','site','app','jeu'];
 let cat = 'tous';
 const mock = () => '<div class="mock" role="img" aria-label="' + esc(t('mockAria')) + '"><header>Foxerie</header><div class="cols">' + ({fr:['À faire','À deux','Travaux'],en:['To do','Together','Renovation'],pt:['A fazer','A dois','Obra'],es:['Por hacer','Juntos','Obras']}[lang]).map((x,k) => '<div class="col"><b>' + x + '</b><i></i><i class="d"></i><i></i>' + (k===1?'<i></i><i class="d"></i>':'') + '</div>').join('') + '</div></div>';
 /* p.mockup : écrans reconstitués, pas des captures de la vraie application. La légende le dit. */
-const visual = (p) => '<div class="vis"><div class="shot' + (p.phone?' phone':'') + '">' + (p.img ? '<img loading="lazy" src="' + p.img + '" alt="' + esc(p.mockup ? p.name + ', ' + t('mockup') : t('shotAlt') + p.name) + '">' : mock()) + '</div>' +
-  (p.gal ? '<div class="thumbs' + (p.phone?' phone':'') + '">' + [p.img, ...p.gal].map((g,i) => '<button type="button" data-g="' + g + '" aria-pressed="' + (i===0) + '" aria-label="' + esc((p.mockup ? '' : t('shotAlt')) + p.name + ' ' + (i+1)) + '"><img loading="lazy" src="' + g + '" alt=""></button>').join('') + '</div>' : '') + (p.mockup ? '<p class="priv mk">' + t('mockup') + '</p>' : '') + '</div>';
+const visual = (p) => '<div class="vis"><div class="shot' + (p.phone?' phone':'') + '">' + (p.img ? '<img loading="lazy" src="' + p.img + '" alt="' + esc(p.mockup ? p.name + ', ' + t(p.mockup) : t('shotAlt') + p.name) + '">' : mock()) + '</div>' +
+  (p.gal ? '<div class="thumbs' + (p.phone?' phone':'') + '">' + [p.img, ...p.gal].map((g,i) => '<button type="button" data-g="' + g + '" aria-pressed="' + (i===0) + '" aria-label="' + esc((p.mockup ? '' : t('shotAlt')) + p.name + ' ' + (i+1)) + '"><img loading="lazy" src="' + g + '" alt=""></button>').join('') + '</div>' : '') + (p.mockup ? '<p class="priv mk">' + t(p.mockup) + '</p>' : '') + '</div>';
 function renderList(){
   $('chips').innerHTML = CATS.map((k,i) => '<button class="chip" type="button" data-c="' + k + '" aria-pressed="' + (k===cat) + '">' + t('cats')[i] + '</button>').join('');
   $('list').innerHTML = P.filter(p => cat==='tous' || p.cat===cat).map(p => { const L = p[lang] || p.en;
