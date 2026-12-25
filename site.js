@@ -1,13 +1,12 @@
 {
 /* ---------- Réglages ---------- */
-const NAMES = ['Q Factory', 'Garage', 'Swell', 'Vibe'];
-/* Domaine email de chaque nom : contact@<domaine>. À changer quand le domaine est acheté. */
-const DOMAINS = {'Q Factory':'qfactory.com', 'Garage':'garage.com', 'Swell':'swell.com', 'Vibe':'vibe.com'};
+const brand = 'Q Factory';
+const DOMAIN = 'qfactory.com';   // adresse email : contact@<domaine>
 const CONTACT = {
   linkedin: 'https://www.linkedin.com/in/quentin-de-ravignan/',
   whatsapp: '33768774819'   // format international sans + ni espaces
 };
-const email = () => 'contact@' + (DOMAINS[brand] || 'qfactory.com');
+const email = () => 'contact@' + DOMAIN;
 /* Grille de prix (€ HT par mois) : base = forfait, perUser = par personne. À ajuster. */
 const NEEDS = [
   {id:'mail',  base:0,  perUser:6, fr:['Emails','Adresses à votre nom de domaine, agendas partagés'], en:['Emails','Addresses on your own domain, shared calendars'],pt:['E-mails','Endereços no seu próprio domínio, agendas compartilhadas']},
@@ -27,7 +26,7 @@ fr:{team:'Espace équipe',navTech:'Technos',techPrompt:'cat ./stack',techTitle:'
  techLede:"Nous travaillons en vibe coding : nous décrivons à une IA de code ce que vous voulez, puis nous relisons, testons et mettons en ligne. Ce qui prenait des mois se fait en quelques jours. Et nous ne réinventons rien : nous assemblons les services que vous utilisez déjà.",
  why:[['Vibe coding','Claude écrit le code avec nous. Nous gardons la main sur l\'architecture, la sécurité et la qualité.'],['Rien à réinventer','Emails, paiements, cartes, messagerie, stockage : tout existe déjà. Nous branchons les meilleurs services entre eux.'],['Des connecteurs partout','API et connecteurs MCP relient vos outils entre eux et à l\'IA : un assistant qui lit vos emails, remplit vos tableurs, répond sur WhatsApp.'],['Vos comptes, votre nom','Les outils sont créés sur vos comptes. Si vous partez, tout reste chez vous.']],
  stackCats:['IA','Google, Microsoft, Apple et bureautique','Messagerie et réseaux','Cloud et données','Paiement et commerce','Automatisation et connecteurs','Sites et design'],
- techNote:'Les marques et logos cités appartiennent à leurs propriétaires. Nous les utilisons pour nos clients ; nous ne sommes affiliés à aucun d\'entre eux.',navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Système en ligne.','Votre informatique pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',sound:'Activer le son',nameLabel:"nom de l'entreprise",ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
+ techNote:'Les marques et logos cités appartiennent à leurs propriétaires. Nous les utilisons pour nos clients ; nous ne sommes affiliés à aucun d\'entre eux.',navHome:'Accueil',navProj:'Projets',navContact:'Contactez-nous',intro:['Système en ligne.','Votre Tech pourrait être plus simple.','Un autre choix existe.','Entrez.'],skip:'Passer',ctaPill:'Choisir votre pilule',ctaProj:'Voir les projets',
  st1:'projets réalisés',st2:'langues livrées',st3:'pays',st3v:'France · Sénégal · Philippines · Portugal',st4:'premier écran',st4v:'en quelques jours',
  type:'{b} conçoit, code et fait tourner vos sites, apps, IA, cloud et emails. Un abonnement mensuel, un seul interlocuteur.',
  choicePrompt:"un choix s'impose",choiceTitle:'Vous restez chez votre fournisseur actuel, ou vous passez chez {B}&nbsp;?',
@@ -63,7 +62,7 @@ en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technolo
  techLede:'We work with vibe coding: we describe what you want to an AI coding assistant, then review, test and ship. What used to take months takes days. And we reinvent nothing: we put together the services you already use.',
  why:[['Vibe coding','Claude writes the code with us. We stay in charge of architecture, security and quality.'],['Nothing to reinvent','Email, payments, maps, messaging, storage: it all exists. We wire the best services together.'],['Connectors everywhere','APIs and MCP connectors link your tools to each other and to AI: an assistant that reads your email, fills your spreadsheets, answers on WhatsApp.'],['Your accounts, your name','Tools are built on your own accounts. If you leave, everything stays with you.']],
  stackCats:['AI','Google, Microsoft, Apple and office','Messaging and social','Cloud and data','Payments and commerce','Automation and connectors','Websites and design'],
- techNote:'Brands and logos belong to their owners. We use them for our clients; we are not affiliated with any of them.',navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System online.','Your IT could be simpler.','Another choice exists.','Come in.'],skip:'Skip',sound:'Sound on',nameLabel:'company name',ctaPill:'Choose your pill',ctaProj:'See the projects',
+ techNote:'Brands and logos belong to their owners. We use them for our clients; we are not affiliated with any of them.',navHome:'Home',navProj:'Projects',navContact:'Contact us',intro:['System online.','Your Tech could be simpler.','Another choice exists.','Come in.'],skip:'Skip',ctaPill:'Choose your pill',ctaProj:'See the projects',
  st1:'projects delivered',st2:'languages shipped',st3:'countries',st3v:'France · Senegal · Philippines · Portugal',st4:'first screen',st4v:'within days',
  type:'{b} designs, builds and runs your websites, apps, AI, cloud and email. One monthly subscription, one point of contact.',
  choicePrompt:'time to choose',choiceTitle:'Do you stay with your current provider, or switch to {B}?',
@@ -99,7 +98,7 @@ pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTit
  techLede:'Trabalhamos com vibe coding: descrevemos para uma IA de código o que você quer, depois revisamos, testamos e colocamos no ar. O que levava meses leva dias. E não reinventamos nada: juntamos os serviços que você já usa.',
  why:[['Vibe coding','O Claude escreve o código com a gente. Nós cuidamos da arquitetura, da segurança e da qualidade.'],['Nada a reinventar','E-mail, pagamentos, mapas, mensagens, armazenamento: tudo já existe. Nós conectamos os melhores serviços.'],['Conectores em todo lugar','APIs e conectores MCP ligam suas ferramentas entre si e à IA: um assistente que lê seus e-mails, preenche suas planilhas, responde no WhatsApp.'],['Suas contas, seu nome','As ferramentas ficam nas suas contas. Se você sair, tudo continua com você.']],
  stackCats:['IA','Google, Microsoft, Apple e escritório','Mensagens e redes','Nuvem e dados','Pagamento e comércio','Automação e conectores','Sites e design'],
- techNote:'As marcas e logos citados pertencem aos seus donos. Nós os usamos para nossos clientes; não somos afiliados a nenhum deles.',navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Sistema online.','Sua TI poderia ser mais simples.','Existe outra escolha.','Entre.'],skip:'Pular',sound:'Ativar o som',nameLabel:'nome da empresa',ctaPill:'Escolha sua pílula',ctaProj:'Ver os projetos',
+ techNote:'As marcas e logos citados pertencem aos seus donos. Nós os usamos para nossos clientes; não somos afiliados a nenhum deles.',navHome:'Início',navProj:'Projetos',navContact:'Fale conosco',intro:['Sistema online.','Sua Tech poderia ser mais simples.','Existe outra escolha.','Entre.'],skip:'Pular',ctaPill:'Escolha sua pílula',ctaProj:'Ver os projetos',
  st1:'projetos realizados',st2:'idiomas entregues',st3:'países',st3v:'França · Senegal · Filipinas · Portugal',st4:'primeira tela',st4v:'em poucos dias',
  type:'{b} projeta, desenvolve e mantém seus sites, apps, IA, nuvem e e-mails. Uma assinatura mensal, um único contato.',
  choicePrompt:'hora de escolher',choiceTitle:'Você fica com seu fornecedor atual ou vem para a {B}?',
@@ -262,7 +261,6 @@ const store = { get(k){ try { return localStorage.getItem(k); } catch { return n
 const LANGS = ['fr','en','pt'];
 const navL = (navigator.language || 'fr').toLowerCase().slice(0,2);
 let lang = LANGS.includes(store.get('lang')) ? store.get('lang') : (LANGS.includes(navL) ? navL : 'en');
-let brand = NAMES.includes(store.get('brand')) ? store.get('brand') : NAMES[0];
 let pro = document.documentElement.dataset.look === 'pro';   // posé par look.js
 const t = (k) => (pro && PRO[lang][k]) || T[lang][k];
 const fill = (s) => s.replace(/\{B\}/g, '<span data-brand>' + esc(brand) + '</span>').replace(/\{b\}/g, esc(brand));
@@ -337,11 +335,7 @@ function applyText(){
   if (!$('blue').hidden) renderQuote();
 }
 
-/* ---------- Nom et langue ---------- */
-const sel = $('brandSel');
-sel.innerHTML = NAMES.map(n => '<option>' + esc(n) + '</option>').join('');
-sel.value = brand;
-sel.addEventListener('change', () => { burst = 30; brand = sel.value; store.set('brand', brand); applyText(); heroTitle(); });
+/* ---------- Langue ---------- */
 document.querySelector('.lang').addEventListener('click', (e) => {
   const b = e.target.closest('[data-l]'); if (!b || b.dataset.l === lang) return;
   lang = b.dataset.l; store.set('lang', lang); burst = 20; applyText(); if (pro) heroTitle();
@@ -553,13 +547,9 @@ if (reduce || pro || seen || !document.getElementById('intro')) { intro.remove()
 else {
   document.body.classList.add('intro');
   $('skip').textContent = t('skip');
-  // Le navigateur ne joue un son qu'après un geste : on essaie, sinon bouton « Activer le son ».
-  const snd = $('snd'); snd.textContent = '🔊 ' + t('sound');
-  const soundOn = () => sfx.start().then((ok) => { snd.hidden = ok; return ok; });
-  soundOn();
-  snd.addEventListener('click', (e) => { e.stopPropagation(); soundOn(); });
+  sfx.start();   // son seulement si le navigateur l'autorise sans geste
   $('skip').addEventListener('click', (e) => { e.stopPropagation(); endIntro(); });
-  intro.addEventListener('click', () => { if (!sfx.on) soundOn(); else endIntro(); });
+  intro.addEventListener('click', endIntro);
   addEventListener('keydown', function k(){ removeEventListener('keydown', k); endIntro(); });
   clearInterval(typeT); $('type').textContent = '';
   const box = $('lines'), L = t('intro');
