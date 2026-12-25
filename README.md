@@ -1,6 +1,6 @@
 # Q Factory
 
-Site vitrine (sites web, apps, IA, cloud, outils, emails) : accueil avec pluie de code, choix des pilules et devis mensuel, projets, contact. Français / anglais.
+Site vitrine (sites web, apps, IA, cloud, outils, emails) : accueil avec pluie de code, choix des pilules et devis mensuel, projets, contact. Anglais / français / espagnol / portugais.
 
 Site statique en trois pages (`index.html`, `projets.html`, `contact.html`) qui partagent `site.css` et `site.js`, captures dans `img/`. Une seconde de pluie Matrix plein écran à chaque changement de page. Dans `site.js` : le nom de l'entreprise (`brand`), le domaine email (`DOMAIN`) et la grille de prix dans `NEEDS`.
 

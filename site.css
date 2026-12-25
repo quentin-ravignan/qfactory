@@ -176,7 +176,7 @@ td small{display:block;color:var(--mute);font-size:13px}
 .track li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue)}
 .track b{display:block;font:600 15px var(--mono)}
 .track span{color:var(--mute);font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}
+.tiles{margin-top:48px}
 .tile{display:block;padding:26px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--bg2)}
 a.tile:hover{border-color:var(--blue);box-shadow:0 0 40px -16px var(--blue)}
 .tile svg{width:30px;height:30px;color:var(--glow)}
@@ -187,7 +187,7 @@ a.tile:hover{border-color:var(--blue);box-shadow:0 0 40px -16px var(--blue)}
 .brief form{display:grid;gap:16px}
 footer{padding:36px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font:400 13px var(--mono);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(2,10,28,.6)}
 
-@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles,.who,.brief,.quote{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.who,.brief,.quote{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.proj{grid-template-columns:minmax(0,1fr)}.proj:nth-child(even) .vis{order:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px}.brand span{font-size:15px}.emp{grid-template-columns:minmax(0,1fr) 90px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caps,.brand i,.type::after{animation:none}.pill:hover{transform:none}}
@@ -232,4 +232,4 @@ body.warp{overflow:hidden}
 @media(max-width:420px){.links a{padding:10px 5px;font-size:13px}}
 footer a.team{color:var(--mute)}
 footer a.team:hover{color:var(--glow)}
-.shot .art{display:block;width:100%;aspect-ratio:16/10}
+.mk{margin-top:12px;text-align:center}
