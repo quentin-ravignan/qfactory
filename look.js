@@ -10,4 +10,6 @@
     else look = localStorage.getItem('look');
   } catch {}
   document.documentElement.dataset.look = look === 'pro' ? 'pro' : 'matrix';
+  // Classic : fondu entre les pages, dans les navigateurs qui le permettent. Matrix a sa propre transition.
+  if (look === 'pro') document.head.insertAdjacentHTML('beforeend', '<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>');
 }
