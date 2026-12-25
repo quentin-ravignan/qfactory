@@ -43,7 +43,7 @@ fr:{team:'Espace équipe',navTech:'Technos',techPrompt:'cat ./stack',techTitle:'
  mailFor:'Pour un cahier des charges ou un devis',
  briefT:'Préparer votre message',briefD:'Cochez ce qui vous intéresse, décrivez votre projet en deux lignes : le message est prêt à envoyer par email.',
  msgLabel:'Votre projet en quelques mots',msgPh:'Ex. : un site pour notre association avec une boutique et un espace membres.',sendMail:'Envoyer par email',copyMsg:'Copier le message',
- foot1:'{b} · Paris · Bordeaux · São Paulo · Lisbonne',offices:'Nos bureaux',officesV:'Paris · Bordeaux · São Paulo · Lisbonne',foot2:'Tarifs indicatifs, hors taxes.',
+ foot1:'{b} · Paris',offices:'Notre bureau',officesV:'Paris',foot2:'Tarifs indicatifs, hors taxes.',
  cats:['Tous','Sites','Applications','Jeux'],catsAria:'Filtrer les projets',forWho:'Pour qui :',online:'Voir en ligne ↗',
  qFor:(n) => 'devis pour ' + n + ' personne' + (n>1?'s':''),qSvc:'Service',qMonth:'Par mois',qFlat:'forfait',qPers:'pers.',
  qDisc:(k) => 'Remise équipe de ' + k + ' personnes et plus',qNote:(w) => 'Tarifs indicatifs hors taxes, à confirmer après un premier échange. Clients : ' + w.toLowerCase() + '.',
@@ -79,7 +79,7 @@ en:{team:'Team area',navTech:'Tech',techPrompt:'cat ./stack',techTitle:'Technolo
  mailFor:'For a brief or a quote',
  briefT:'Prepare your message',briefD:'Tick what interests you and describe your project in two lines: the message is ready to send by email.',
  msgLabel:'Your project in a few words',msgPh:'E.g. a website for our non-profit with a shop and a members area.',sendMail:'Send by email',copyMsg:'Copy the message',
- foot1:'{b} · Paris · Bordeaux · São Paulo · Lisbon',offices:'Our offices',officesV:'Paris · Bordeaux · São Paulo · Lisbon',foot2:'Indicative prices, excluding VAT.',
+ foot1:'{b} · Paris',offices:'Our office',officesV:'Paris',foot2:'Indicative prices, excluding VAT.',
  cats:['All','Websites','Apps','Games'],catsAria:'Filter projects',forWho:'Who it is for:',online:'See it live ↗',
  qFor:(n) => 'quote for ' + n + ' ' + (n>1?'people':'person'),qSvc:'Service',qMonth:'Per month',qFlat:'flat fee',qPers:'people',
  qDisc:(k) => 'Team discount, ' + k + ' people or more',qNote:(w) => 'Indicative prices excluding VAT, to be confirmed after a first call. Customers: ' + w.toLowerCase() + '.',
@@ -115,7 +115,7 @@ pt:{team:'Área da equipe',navTech:'Tecnologia',techPrompt:'cat ./stack',techTit
  mailFor:'Para um briefing ou orçamento',
  briefT:'Prepare sua mensagem',briefD:'Marque o que interessa e descreva seu projeto em duas linhas: a mensagem fica pronta para enviar por e-mail.',
  msgLabel:'Seu projeto em poucas palavras',msgPh:'Ex.: um site para nossa associação com loja e área de membros.',sendMail:'Enviar por e-mail',copyMsg:'Copiar a mensagem',
- foot1:'{b} · Paris · Bordeaux · São Paulo · Lisboa',offices:'Nossos escritórios',officesV:'Paris · Bordeaux · São Paulo · Lisboa',foot2:'Preços indicativos, sem impostos.',
+ foot1:'{b} · Paris',offices:'Nosso escritório',officesV:'Paris',foot2:'Preços indicativos, sem impostos.',
  cats:['Todos','Sites','Aplicativos','Jogos'],catsAria:'Filtrar projetos',forWho:'Para quem:',online:'Ver no ar ↗',
  qFor:(n) => 'orçamento para ' + n + ' pessoa' + (n>1?'s':''),qSvc:'Serviço',qMonth:'Por mês',qFlat:'fixo',qPers:'pess.',
  qDisc:(k) => 'Desconto para equipes de ' + k + ' pessoas ou mais',qNote:(w) => 'Preços indicativos sem impostos, a confirmar após uma primeira conversa. Clientes: ' + w.toLowerCase() + '.',
@@ -151,7 +151,7 @@ es:{team:'Área del equipo',navTech:'Tecnología',techPrompt:'cat ./stack',techT
  mailFor:'Para un pliego de condiciones o un presupuesto',
  briefT:'Prepare su mensaje',briefD:'Marque lo que le interesa y describa su proyecto en dos líneas: el mensaje queda listo para enviarlo por email.',
  msgLabel:'Su proyecto en pocas palabras',msgPh:'Ej.: un sitio para nuestra asociación con tienda y área de socios.',sendMail:'Enviar por email',copyMsg:'Copiar el mensaje',
- foot1:'{b} · París · Burdeos · São Paulo · Lisboa',offices:'Nuestras oficinas',officesV:'París · Burdeos · São Paulo · Lisboa',foot2:'Precios orientativos, sin IVA.',
+ foot1:'{b} · París',offices:'Nuestra oficina',officesV:'París',foot2:'Precios orientativos, sin IVA.',
  cats:['Todos','Sitios','Aplicaciones','Juegos'],catsAria:'Filtrar los proyectos',forWho:'Para quién:',online:'Ver en línea ↗',
  qFor:(n) => 'presupuesto para ' + n + ' persona' + (n>1?'s':''),qSvc:'Servicio',qMonth:'Al mes',qFlat:'fijo',qPers:'pers.',
  qDisc:(k) => 'Descuento para equipos de ' + k + ' personas o más',qNote:(w) => 'Precios orientativos sin IVA, por confirmar tras una primera conversación. Clientes: ' + w.toLowerCase() + '.',
@@ -544,6 +544,9 @@ applyText();
 setTitle(); onScroll();
 document.querySelectorAll('[data-scr]').forEach(el => scramble(el, el.textContent));
 if (location.hash.startsWith('#pr-')) setTimeout(() => document.getElementById(location.hash.slice(1))?.scrollIntoView(), 80);
+
+/* Ce dont pro.js a besoin pour les animations de la version Classic. */
+window.QF = {P, t, esc, reduce, get lang(){ return lang; }, get pro(){ return pro; }};
 
 /* ---------- Bruits de terminal (synthétisés, aucun fichier audio) ---------- */
 const sfx = (() => {

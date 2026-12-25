@@ -25,5 +25,5 @@ for folder, look in LOOKS.items():
         html = once(r'<html\b', f'<html data-only="{look}" data-root="../"', html, page)
         html = once(r'\s*<div class="dd"><select id="look".*?</select></div>', '', html, page)
         # Les liens entre pages restent dans le dossier ; les fichiers partagés sont à la racine.
-        html = re.sub(r'(href|src)="(?=(?:look\.js|site\.js|site\.css|pro\.css|img/|admin/))', r'\1="../', html)
+        html = re.sub(r'(href|src)="(?=(?:look\.js|site\.js|pro\.js|site\.css|pro\.css|img/|admin/))', r'\1="../', html)
         (ROOT / folder / page).write_text(html, encoding='utf-8')
