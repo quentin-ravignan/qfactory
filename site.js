@@ -322,8 +322,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;'
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
 const LANGS = ['en','fr','es','pt'];
-const navL = (navigator.language || 'fr').toLowerCase().slice(0,2);
-let lang = LANGS.includes(store.get('lang')) ? store.get('lang') : (LANGS.includes(navL) ? navL : 'en');
+/* Anglais par défaut, quelle que soit la langue du navigateur. Un choix dans la liste est gardé. */
+let lang = LANGS.includes(store.get('lang')) ? store.get('lang') : 'en';
 let pro = document.documentElement.dataset.look === 'pro';   // posé par look.js
 const t = (k) => (pro && PRO[lang][k]) || T[lang][k];
 const fill = (s) => s.replace(/\{B\}/g, '<span data-brand>' + esc(brand) + '</span>').replace(/\{b\}/g, esc(brand));
